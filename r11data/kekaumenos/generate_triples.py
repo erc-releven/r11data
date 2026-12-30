@@ -2,52 +2,71 @@ from collections.abc import Iterator
 import itertools
 import json
 
-from lodkit import NamespaceGraph, URIConstructorFactory, _Triple, ttl
-from r11data.utils.paths import output
+from lodkit import NamespaceGraph, _Triple, ttl
+from r11data.tabular.utils.rdf_utils import mkuri, r11spec, star
+from r11data.utils.paths import data_kekaumenos, output
+from r11data.utils.text import nfc
 from rdflib import Graph, Namespace, RDF, RDFS, URIRef
 
-
 crm = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
-so = Namespace("http://r11.eu/twc/ontologies/similarity/")
 
-mkuri = URIConstructorFactory("https://r11.eu/ns/star/")
-orcid_aleks = "https://orcid.org/0009-0007-1432-0127"
+# Identify Aleks
+ORCID_SERVICE = "https://orcid.org/"
+ORCID_ALEKS = "0009-0007-1432-0127"
+aleks_uri = mkuri(ORCID_ALEKS, ORCID_SERVICE)
+aleks_orcid_uri = mkuri(crm.E42_Identifier, ORCID_ALEKS, ORCID_SERVICE)
 
 
 class KekaumenosGraph(NamespaceGraph):
     crm = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
-    so = Namespace("http://r11.eu/twc/ontologies/similarity/")
+    star = Namespace("https://r11.eu/ns/star/")
 
 
 def aleks_triples() -> Iterator[_Triple]:
     return ttl(
-        mkuri(orcid_aleks),
+        aleks_uri,
         (RDF.type, crm.E21_Person),
-        (RDFS.label, "Aleksandar Anđelović"),
+        (RDFS.label, "Anđelović, Aleksandar"),
         (
             crm.P1_is_identified_by,
             ttl(
-                mkuri(f"e42_{orcid_aleks}"),
+                aleks_orcid_uri,
                 (RDF.type, crm.E42_Identifier),
-                (crm.P190_has_symbolic_content, orcid_aleks),
+                (crm.P190_has_symbolic_content, ORCID_ALEKS),
             ),
         ),
     )
 
 
+def passage_uri(data: dict) -> URIRef:
+    kekaumenos_edition = (
+        "Raccomandazioni e consigli di un galantuomo (Strategikon). "
+        "Testo critico, traduzione e note, Hellenica 2. "
+        "Testi e strumenti di letteratura greca antica, medievale e umanistica, "
+        "Alessandria 1998"
+    )
+    publication_uri = mkuri(
+        r11spec.Publication, nfc(kekaumenos_edition), "https://r11.eu/"
+    )
+    return mkuri(publication_uri, nfc(data["r11_label"]), nfc(data["r11_text"]))
+
+
 def generate_relation_triples(data: dict) -> Iterator[_Triple]:
+    passage = passage_uri(data)
+    saws_passage = URIRef(data["saws_uri"])
+
     return ttl(
-        mkuri(),
-        (RDF.type, crm.E13_Attribute_Assignment),
-        (crm.P14_carried_out_by, mkuri(orcid_aleks)),
-        (crm.P140_assigned_attribute_to, URIRef(data["r11_uri"])),
-        (crm.P141_assigned, URIRef(data["saws_uri"])),
-        (crm.P177_assigned_property_of_type, URIRef(so.ID5_related)),
+        # use URI policy for assertions: property / subject / object / authority
+        mkuri("ID5", passage, saws_passage, aleks_uri),
+        (RDF.type, star.E13_so_ID5),
+        (crm.P14_carried_out_by, aleks_uri),
+        (crm.P140_assigned_attribute_to, passage),
+        (crm.P141_assigned, saws_passage),
     )
 
 
 def generate_kekaumenos_graph() -> Graph:
-    with open("./data/matches_selected_items.json") as f:
+    with open(data_kekaumenos / "final" / "matches_selected_items.json") as f:  # type: ignore
         json_data = json.load(f)
 
         triples = itertools.chain(

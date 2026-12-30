@@ -1,491 +1,411 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix so: <http://r11.eu/twc/ontologies/similarity/> .
+@prefix star: <https://r11.eu/ns/star/> .
 
-<https://r11.eu/ns/star/017035a8-e0cd-4bdd-bcc2-520924d2d6e3> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/21b4e642-8716-412f-b37b-80835a3f8b67> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/04e837cb-bbf6-4530-93f0-69fe1547d56a> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/5d81faed-eb0b-4a19-b737-2daf7b951079> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/092395c3-ba9c-4fc3-9c69-1c981489eab9> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8e0d2bcd-dc86-4b25-b68d-d9932fcb73d3> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/0a860db3-b153-4f59-8ac7-e5e4a34abad6> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2f55e725-d952-4024-8fdb-8cdd27f9f8dc> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o67> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/0c9c172e-a7a6-4827-aba1-f27e364f5ad3> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/1fb2c589-8ea2-441f-91ad-f4eab7be4f35> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/1103f86d-961c-4430-acf9-27c282ce0f0b> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/abe58815-062b-45a9-b7f0-20e2b652bd4c> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/117da673-4a87-4a60-85b5-0b8e871b49fd> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/10730bda-901a-4e20-83c8-b20af9bbda75> ;
+<https://r11.eu/rdf/resource/075ac6c1f554187ae023fb61e0ad7a41a245> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/6e73a99dfd4773d3bf767336ceffc982e82c> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/1304e3e5-9f43-4b3b-a7ef-31a0cf1fb50f> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/e1643fdc-3b1a-4370-8403-783ec8de5271> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+<https://r11.eu/rdf/resource/07e9dd45615fb78c4ebe65865c918547e1d6> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2f22bbc444da0351744216cbf8b1eb3bdee1> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/16063754-dcde-4ae0-a1a7-77c3d6cc9eb2> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a87b933c-1127-4303-a0a1-a4f7f1117224> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/163357a0-8690-4cfa-8039-68a7f23ebbca> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/df431967-1888-474c-b796-6648412c3b40> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/1a3bdc86-257e-4457-a5ad-68fd178f8cb4> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/3e103a90-394e-43c1-9ef3-1da1d32d822f> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o38> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/1ca5fcaa-7092-42f5-bd85-0f85b28a2a69> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c6654ef7-55e9-4368-8e39-9f749179e0e5> ;
+<https://r11.eu/rdf/resource/0818a9daba0910488e60806c7deb3b437d9b> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/d507d3443d1bdb92d211b773ea1529a6cc7d> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/1cb04613-6ac6-4cc7-85f3-03fe89d4cc2e> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/00ce3f2b-903d-4047-b3f7-a5a320c4a2c1> ;
+<https://r11.eu/rdf/resource/082a9c910ed7950725f6277192606204dd04> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f8c9dfcd422c898f12752fe2104897f60c4c> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o68> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/0c6518d6d778b6980a3251759f38995cbef3> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8637b5a01e1bdc6313aa39cb79ae9069746c> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/23d77666-f0c9-4ce5-a00e-7fb5c507f520> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b2ec98eb-b0e0-45b4-aa87-f3845bfe33c1> ;
+<https://r11.eu/rdf/resource/0f54fb0448d2c3506eaad2edbf62b4fa89e6> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/e04a36e2be2c712755d3c6fc64146dc38a9f> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/12b117df9457e81b4c56b58dca2a001f2865> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f88498f846d91d38f6c1fcf856160ed9efbc> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/132f7d154dcff55b3de219008b93215ec757> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/ab73e1f6087a454df60887fe0d3c7e3d431b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/13df555f6cdbabf0d27909981045ca5c2ac5> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/75be4cb107b842fa9f69b4b2f97eb921a37b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/161a473c234d70fa037716d29e5d6a6a1342> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/97acf2c3cf1a0f6a29fbf98d185d6803548b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/17a1c05d980b7c927d7d052af938d973b1e2> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/692d9cb075d045662b5ea232e89e587ca1a4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/1a43f08920c2fcff208cf9153f0a3fcb80e4> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/04ba07601723b162175451c5b9e93ce9393c> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o44> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/27ebdd83-6adf-4907-9ea1-25983450f9f2> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/fe346056-5323-4341-a3f7-0f4c7241a5a6> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/2d786cfa-8e43-4699-b069-1181b590daf7> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/11c4b62f-aa24-4734-9d03-eb54b5c5ae37> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/2e156cdb-174e-4c9e-b29e-0104edee2b5c> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b3455930-9e31-46b2-b886-682b62dd6178> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o43> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/3098c3bf-45ec-49d6-a228-8036b9e1dfa2> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/64925a3d-56e9-46cb-baf5-c15c9218d3f0> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/322c598e-8fab-4e1b-b5e4-8db5ccc67c3f> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/24ac5e29-f8c8-4ac6-9793-6d06af65c70a> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/3a2e7082-3e78-4934-949e-dcfd0be7f3e1> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c2839d93-d9a1-4ab5-8d3e-08ef6f236a90> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/3b8e8156-cb8b-4a2c-8b7d-e5f0c980b605> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/6ec7b5d5-3a98-47b7-995d-7b038f0d97c6> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o46> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/3cef3012-9de7-4e38-bacf-ee128c0e750d> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/1df637d1-cedb-44c6-afaf-0e060527a5bc> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/4004a96b-1639-43d5-85ec-1d78f4a0b3d4> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/cbf27953-a9e0-4359-8ccc-af680b478cf7> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/41da26d3-3678-433b-972d-f6ad27d02706> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a6ba6c7b-c52e-4ac0-9f75-9ce1820cbe4f> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/48353f6d-0360-4bb5-bc94-7c5ed43813fb> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a30bdd1c-c1c1-4694-a95b-48a9abaf7172> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/4d9b6fa7-84c2-4f56-bb71-49342295a6dd> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/fb5bde0d-67a9-4cf4-93d4-93e11f574b94> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/57095d33-2259-43d8-bf55-285051639cda> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/635126dc-519c-4149-8a6d-c97ba9723096> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/5785fe42-edcc-43a9-821a-ce961d721cb9> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c9abbf61-7a64-4073-b84c-430748420c24> ;
+<https://r11.eu/rdf/resource/28f4661b19e915636d6c1f62e19d1d5ab799> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/63be6258556956cb8bacb4dcdeea71f82ec3> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o68> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/5917ad20-83de-472c-86ee-7123dac538d3> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/ed98fd96-8270-42e5-92be-7232810a32f2> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/597f321b-e52f-4639-968b-5d238d9ba967> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8c777a11-73f1-437e-8eae-64ba6e6199e2> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/5ad56594-de8c-4377-8365-a2aa1b64c916> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/54f1995b-9828-41d6-a19e-ed6f99c1fcf3> ;
+<https://r11.eu/rdf/resource/2d165c7a232d41c659f1c0a77ea11ef4bb32> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/ac369fa22f6b283984d83af562eb3bbbe05a> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/6017eb3e-6d57-41d0-9aa7-dc5b9083fc03> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/fbebb582-9069-479d-83a2-799a70e78bdb> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/6562d223-ce00-4daf-9be0-551207b49158> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/5fc45345-bf1a-499d-9a66-302ae23050c1> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/676b0a1a-ecd3-4704-a908-6b8ebcc2a936> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/497526b1-7397-42c4-98d3-95b79da24ba9> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/6aec8785-3f9c-4d91-82e5-1f410e24a193> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a8566435-5c91-454d-a285-5a7cf1bbbb4e> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/6e5512de-8edf-47e5-b9c9-8c51488b29cc> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/dc68bcd6-97a4-4021-ad3c-60aba922edcd> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/7315a8fb-3f7a-497d-bf15-2a9ed9ff8d33> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/fe43f282-8aaa-401c-bfea-2b87e380abc3> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/7746d43f-9d1a-4ecd-b291-60efe4dcf568> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f06cfd2f-a33a-4725-b684-7eec60af3c87> ;
+<https://r11.eu/rdf/resource/2e7377540a49647f0e964c8df85b53981ee4> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b73db713c594426607206d30bd8024829e5f> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/7ab28bc7-06cc-41a5-989d-7fcc15bb9a6b> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/db2e8f01-4f34-4060-8c94-6b441c14e417> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/7cc59953-3f39-44a3-9d91-6dba52d6dafa> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/bfb58043-17c9-48cd-a2ab-a0180f0c39a0> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/8025c2c1-5172-4815-b9c8-0fade736f15a> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/afcfdbf5-8f1a-4868-bee2-a3b484f04df9> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/80421dc8-7a77-4568-bcfe-373496bec63f> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2cc6969f-c040-4519-ab5f-e38ee61a9aab> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/81aaba07-0b69-4c0d-aa2b-b40279d8b0b7> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/58b3da57-6baa-4873-a0f0-b2edd944eb75> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/81b07962-7c57-4dd4-a91d-5eed5a52a192> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c1d37e29-544d-460b-b442-136ae79112d7> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/82e3d04d-ae1e-41a5-92ae-d9f3b4f0cd1b> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f91d025d-d734-492f-9ec4-743683d1a9f5> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/8ac11689-cc32-46a1-bd93-52d6f5c7ce9f> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a337491f-decf-49c2-a216-b565108c6a9c> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/8dd2342d-4647-4ff3-b22e-67ba10a2246e> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/6052b03d-dc49-41c3-b656-850d0c2c4b0e> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o68> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/8f247832-2f23-4c00-be4d-bba50a7cccdf> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/3ee1f190-f94e-4c21-ac55-3272f0244acc> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/910209eb-b4a0-436f-9af4-5edafe5d0d17> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/ddd9d07a-53ea-4f14-9c13-41c8ce98f926> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/94a80724-0981-457c-a00e-1a013de803f6> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/24225197-1c98-42af-ad6d-9c71d1f57214> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/9b1bbd45-3253-483f-bcc4-c2d85b59bb95> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8bf8eb1b-a4de-4a16-a790-bc444f7871cc> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/9c959b2d-3eaf-436e-bc89-ab7b0c180ea4> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/213b417b-f557-4945-a9e3-fe68d2c0564e> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/9fdef199-e7c1-4b3a-bac4-30c6ce4f2dfa> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c9d71d9d-427b-4905-ab4d-b4164edacfbf> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/a0f00479-7291-4b38-be1e-0f998dd774c0> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c4715661-4b0c-4f84-8460-9001261807a1> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/adea29ba-93c9-4b69-a9fa-6ec474ccb16b> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/718d7cf0-0b8a-4041-8bcb-276c0f32ae8f> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/b2315443-ef81-4812-9d52-669a8e7d3c14> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/40b31cc0-7610-4702-8206-44726a472d43> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o46> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/b4fa736c-ad89-42b1-9816-be630f8222e6> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/159e6adf-2366-431e-bd6c-6b50ae9bac84> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/b76f8c99-dfa5-4b18-9fd6-4d87d9dcd79b> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c7790da0-279b-4d3f-9a02-b433c154a471> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o82> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/b9f26bc3-8b01-4033-a182-87627ac48c45> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a8876fd8-9751-4699-b647-4224978fe39c> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/bc0552c6-37ec-45a2-865c-fb2eaa9515a3> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/bfbf0956-ab24-48e4-a91e-42235297eac2> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/bc54aa19-6b1b-4669-9432-ee6ac40e601e> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/0c0385d5-c7dd-45ff-b908-e7f78e287b47> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/bfc562c9-6537-4d35-bd78-aeb1173c4868> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b133d472-730f-4e55-ab57-28f22df85327> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/c2dc9475-fd9b-4f84-850a-22774a52b942> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8f783d6b-6a51-4d8b-9d11-4f3295ca1c23> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/c594dbfd-f5cd-4b47-9a83-25ea408d0fb7> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/da453741-87e0-4157-9c6c-0111680a05cb> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/c97ed94e-d11d-4034-ab42-353a0cb64d13> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/e1212bcd-a24c-448e-a32b-012eefb0e7a0> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/c9e80f9c-9e36-4878-a799-0e253d11f6d8> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/25de427d-cecc-433c-aaa4-e816c6c3fa68> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o67> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/d2ce8dcc-8b0f-4ed3-a279-eb6e96ec8804> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2f9d7654-9cba-4c43-b22c-3adef0de9c63> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/d680d53c-556c-4162-ae2b-d935f370329e> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/e66d2983-ec24-4443-8da2-fa56e181d85d> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/d951e5bf-6b9a-4289-8e89-bd7f0087e72d> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/abbc9222-68f7-4c20-a443-3eeecc1ef5dc> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/da43e5da-f62a-4242-809a-be3c84cc9e44> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9acf8791-bf90-42e1-a67d-1e5bac512632> ;
+<https://r11.eu/rdf/resource/2f502245e190af00a8aa32782504f80acc73> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/714f7ffa30061139087cc2ecfe96d88d6fb1> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o38> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/da788cf6-f8d9-49ed-aa2b-81b36a315b59> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/49965442-63d7-47b8-8b4f-d055a6e9e6e1> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o38> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+<https://r11.eu/rdf/resource/35c177b13a0b71ba1eaf163d81d0dd96d3fa> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9fe43cc9fc4521d2a46b3b7283e217c705b7> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/da9decef-2c85-4c69-b93c-1dc233a9ac7d> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/4dbd57f6-2837-4260-a535-af07a671f5ef> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/dabb68cb-ec35-46f9-b9d1-252e8d56150a> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c1d8ccd3-a7e6-41ad-a323-6911aed1f56c> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/de721066-3f71-48e0-bde5-94f183908a5f> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/cb41df1d-9a66-4f98-a136-001f16475eb7> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/e1556d4f-9bb0-4913-a05b-a6ed16289ef5> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/10b10094-da3a-4b38-9121-b92597209812> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
-
-<https://r11.eu/ns/star/e526a4f5-7be4-4b9c-9405-c32447cead7e> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/dc2d4c40-9cab-4fb2-afdb-90b32c7a23ae> ;
+<https://r11.eu/rdf/resource/37e2c809323e607a27ac71f160416b622636> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/986458bfd7c3219e44bb4c141e22a224ec4c> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o26> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/eee4bc31-91ab-429b-aa9c-e0aab65c1631> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/6ae3a212-5639-4d9a-8198-1e4be02559c5> ;
-    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o101.a91> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+<https://r11.eu/rdf/resource/388fd74f8b20c93af8e0cf2d353309dd123b> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/391cb13a1521c3e125c8f5dc4f1c0891e4a5> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o82> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/f4af27e3-a5e6-4a88-a2f6-769cefca9955> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b9108af9-cfc3-4a46-ae54-ce8d2e0f1ecd> ;
+<https://r11.eu/rdf/resource/39abefec57cd99ef24eb9bc090aa910904c8> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/319316f7b2ce69b941905255d94560bdf0a5> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/f563ffe4-5e02-4f92-bd84-fa4d89274c1a> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/5e9c3417-58d3-43fa-83e8-501676b3142c> ;
+<https://r11.eu/rdf/resource/3ad4f73ac7488f184857210684f36c7a4a6a> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/4b5e485c3a1f24c34d1a3704b1bc3bae8924> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/3b5b054619314f2c8a28f5cf56a4b06bc78d> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/fcdda02ca18fa2fb2595f0500ff0aeb7ade4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/3ed3694cc9be5402f4718d3111bcf03d8cfd> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/747b8d55b2735b62522ca28e06489f656269> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/44942c5ef8fa3264f7e0150bfc4f69d11083> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/667ba6d872348e9d6fd47548553d06106c1f> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/449596e95aecf86cd534a1aea9f2d402110c> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/d139bc747895df35ec94ed0fc66bb173b00d> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/46b2c4e16d4a0cdf1a90efae5d8db5481bb6> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/b6a391ee808ea8c6167279fa8537eb451a51> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/f9c96c8e-68a0-4ac5-8b2a-211273b9ea1a> a crm:E13_Attribute_Assignment ;
-    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/67069bda-750c-44c6-833c-0af0c7760f3a> ;
+<https://r11.eu/rdf/resource/4b8f57671abfa59176a904c7ef6786f517f9> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/1ad8e3dd6dcbcf33448df28fd219a9ce6b8e> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/4c593a7988be7e816c6869fc95319f728732> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/44e1ae1868be0ddcface32958e8fb04d0ea4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/4cf21ccab6a04a3b4aaf7831a934fca8374c> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/0af84b6a6af8f3d5edd9dd9ddd5a94fc0dd3> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o43> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/5244f51630a76fdc3db2b1a0ffba02444a5f> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c8e17c27b9f4711b9362a4858b7f392111cc> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/577d95344b4a9eb412394b83f913c1752544> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f32de46c2a4db9e79b2c6e9add81eaa06552> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o46> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/58e5807384c76aa0d6e94a66eb5d6b79e36f> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/272f552f6719d18f686c9df61bf9303330ba> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/5c762e1f78c5d51074c1a3ecee8206333149> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/bf83e95c28655b9d3dc78525cb3589834f62> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/5e89f43f70460ec670a41d4d28d02f72278f> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/6339c4d7e1125e233973288196059501c016> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/6629a34cbb422c42b056196144f27dd55692> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a6b3a4002ba7e6d519d8386e8cad5f21170c> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/68011249bc1b2e431d6e88ab0f2f92ffdd5b> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a20c432388b53c61afcf2c13f93240ceb4c3> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/775dbb56beb5c9bef9dae0bafdfe539ecb03> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2e34cf746903b406fb5017d128e832d5be9e> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/7c584c0de72b4978cdc3e4d5cdedc42cc0bb> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/90404ac66d4e3c44343b8630ef5f4d573348> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/7c7553cb92c7fb3a792791521134852263cc> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/237a951965913bba3a2b48ea6193139fdbc4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/8636dcc5efc3f520b15e6d144216f4a52dc8> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/1552ea55e96fe112ae0fd79e5866d99cc9a5> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o46> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/8924b0e60a4a338be6c6b542700ed0858a07> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/70d0a17b8008cfb9cafcaa9602a08085f9ba> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o38> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/897d36ef59fa80b26d13be2857f3f42e2b7d> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9cc859a3e0bcb5b7bd8483e2bf71b7715b72> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/8b44bd4d2a73327c5e66cbf5f19c62fcfa97> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/eb8df4a4708c70f14fb86d70972d8034ead5> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/8c36c79c48e10ff94a4c3ca3e4444b4eb84e> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/0e2d1634d6d4591a1b9877aaa0c5deb9209b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/96dc03238bee98ef0fdeb4462164bf61bf27> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/e6bd99962075bc848978700379afa7814675> ;
     crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
-    crm:P14_carried_out_by <https://r11.eu/ns/star/669d2f5bc7> ;
-    crm:P177_assigned_property_of_type so:ID5_related .
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/3f9250e60d> a crm:E42_Identifier ;
-    crm:P190_has_symbolic_content "https://orcid.org/0009-0007-1432-0127" .
+<https://r11.eu/rdf/resource/976def93807f03674387832277c17906b49a> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/d350f150c24663ec45504b462dec56302794> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o101.a91> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
 
-<https://r11.eu/ns/star/669d2f5bc7> a crm:E21_Person ;
-    rdfs:label "Aleksandar Anđelović" ;
-    crm:P1_is_identified_by <https://r11.eu/ns/star/3f9250e60d> .
+<https://r11.eu/rdf/resource/984bde32019dd412f2e53003143710a75ed2> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/144ec2d9cd2b544661c62db0e3207f9d8d6b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/9bc8131eb3313cf1d5ab7c62b4b0cd559b4a> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8f1c4c1d691841464ec50f3ee6cc1ca4892e> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/9df31a41d840003446a02cdf110b9ce0be09> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f5722ed005f0c247ccfb09ced6ce5745a050> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/9e825b8279c0b9596ad61249ae5634c1a1ea> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/58e49f7385e1590707941215ae4a4b941040> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/a903654d49366a0203569caaf0872b26bafd> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/44302df0a6829997828d2035aeae334b9184> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/aabdf61910f16ce6bd52910886dd5cf8dcc2> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/199989965f8a010b5be492e1299d0ebb257c> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o11> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/b12b9eb953910ec604b3b93a9c44e2d1937f> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/259c66e0aa854ccb5177edba9acf3a2f2736> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/b4d128c48b3a252b257d333e907e66c28961> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/d0ec7f5dad61a825020ba9e81f9bc52b6e2d> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o49> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/b587e0d8961e10d0abc15c393603a84c5c31> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a81f4624a4d5201d404dc49b5044bfffa220> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/b68c46aacefa2010ae1207b430e6e982bd4a> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/d6d4c1a9d4bbd588d1fc9020153ddffe1d29> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/b6a1c49242d95663edbec82e1a29096bfd40> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/c06484d08be88d3c2f4d4b60fde60744f7c7> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/bb1b70b9cf6e824002fbe293ab4956e8c610> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/eeef5eb1091b921d2616f9784e5f30017eca> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/bf9c24d21543738ff6bf50d57d3728b0b9ab> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/a1d0bed3ee1a6a81a791b70ea75ace381791> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/c65ddcc718a7753483b00435d494d8eb9d1d> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8ea4b482cf3246d4c1ce37359007f3e353a4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/c76644af9ee45a5012c49d3a9eac212fee5f> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9ea6c055abe72e9c9fd6b84e2371acd6f220> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/c7a7f018d43c301a559eddf0fe783a43c6ed> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/4b9021d0b31afc5e2a6e3acc4d350f1dff25> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/c8ce2a44635a65c2e807e72a2a9925dce5c3> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/11673a5c5bfbf77254c7d2e614128bab446b> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/c90ef0ef3cfb820ab3d63853d80e78fcd073> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/f80f7fa0903d38cd0a52c3779c4ea50496c9> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o27> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/cb7de038845c26756b955634895d18c43d81> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/07961bd4e33a31d37409e343da465135f2c6> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/ce5d712168f1b7ee1f7ba7f2ca43f9a470a2> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/ad4006ee5216258d5d070ef2db9c2a1ae7d4> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/cf911b8c12b49ea41f90acd392a5843ce5cc> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/75eb37b4ac8058abe081d16e1f681b77401f> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o54> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/cffb6286913e90e3f98aed0ce065b3e81444> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/2bf27fdde09432009154617f1546939ef065> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/d43cf67a2a170ed1ac5cd5b4b682ebea3e63> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/7fb010eee988fc041d76817b9ea447e52d81> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o4> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/d766f996ec1722a714f63d5a003b766f31ae> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/0e6c8d56599aef16fca217291219e83c9ca7> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection5.o3> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/dff7bfb92ff89202eea5705bf861ec910a5c> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8a1c89f3e97dd48d9cb8177e4b773a92f0c1> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o2> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/e4e021024031b8b3d2f8052ec238edb88152> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/407866312162e4153b9cce110a1eb5441879> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o38> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/e5d521bdd248acfb3988cfc05f8be4f3b528> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/8e89b28db7d13f5063c1973d6d83b83443ae> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/ec8fb8ef628ab77a437b7ca47902c3685d87> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/606edf43ff313d920d8a9d906fabc4f6bc02> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o57> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/f3240a5cf2c4221b8a31922b0625cf98988e> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9626fcb188ad1a7fcaf939617c357afd7a47> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o67> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/f43cf21b97a645cf6798694d7c17c6400699> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/9dc038286ed41504388bb560a14ed3446094> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o52> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/f50a02a57959163b4a31617f63d6bf4da1bc> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/7e91743d339b0fa8fe5e6cf55859316c8713> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o5> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/fb8b28d97571cdb92e6ce450a8f92adbf876> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/818af1b5ddd5dd093a12f1d537cd63246e6f> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection2.o67> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/fd77ac1c1776bd629b5284af7ba7554a3b66> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/804c34b73c7477fab2a7634db55d853a19f1> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection3.o13> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/fe5c7a0a608a361e5e054a1b07a2555d336b> a star:E13_so_ID5 ;
+    crm:P140_assigned_attribute_to <https://r11.eu/rdf/resource/01c558ae49721e3c48332df355b403dba1a5> ;
+    crm:P141_assigned <http://www.ancientwisdoms.ac.uk/cts/urn:cts:greekLit:tlg3017.Syno298.sawsGrc01:divedition.divsection4.o6> ;
+    crm:P14_carried_out_by <https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> .
+
+<https://r11.eu/rdf/resource/5cfc053182880c0739afac6a203540b8adb3> a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "0009-0007-1432-0127" .
+
+<https://r11.eu/rdf/resource/a64508c42b9f894b4769a76045483c398fb3> a crm:E21_Person ;
+    rdfs:label "Anđelović, Aleksandar" ;
+    crm:P1_is_identified_by <https://r11.eu/rdf/resource/5cfc053182880c0739afac6a203540b8adb3> .
 
