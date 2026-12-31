@@ -44,9 +44,7 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
         if (status_type := self.model.authority_status_type) is None:
             return
 
-        authority_type_uri: URIRef = mkuri(
-            r11spec.Authority_Status_Type, status_type
-        )
+        authority_type_uri: URIRef = mkuri(r11spec.Authority_Status_Type, status_type)
 
         yield from ttl(
             mkuri(
