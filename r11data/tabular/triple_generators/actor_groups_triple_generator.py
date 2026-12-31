@@ -3,7 +3,8 @@
 import itertools
 from collections.abc import Iterator
 
-from lodkit import _Triple, ttl
+from lodkit import ttl
+from lodkit.types import Triple as _Triple
 from r11data.tabular.models import ActorGroup
 from r11data.tabular.triple_generators.bases import _ModelRDFConverter
 from r11data.tabular.utils.rdf_utils import crm, mkuri, pwro, star

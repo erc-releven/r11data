@@ -9,8 +9,7 @@ from typing import IO, Self, TextIO
 from typing import Literal as TypingLiteral
 from uuid import uuid4
 
-from lodkit import NamespaceGraph
-from lodkit import _Triple as Triple
+from lodkit.types import Triple
 from r11data.utils.paths import ontologies_path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.parser import InputSource
@@ -170,7 +169,7 @@ aleks_uri = mkuri("0009-0007-1432-0127")
 marton_uri = mkuri("0000-0003-3547-0750")
 
 
-class RelevenGraph(NamespaceGraph): ...
+class RelevenGraph(Graph): ...
 
 
 def get_source_name_lang_tag(
@@ -192,7 +191,7 @@ def get_source_name_lang_tag(
 
 
 class TripleChain(itertools.chain[Triple]):
-    """A simple itertools.chain for chaining lodkit._Triple iterables.
+    """A simple itertools.chain for chaining lodkit.types.Triple iterables.
 
     TripleChain implements a fluid chain interface,
     i.e TripleChain objects can be chained repeatedly.

@@ -7,7 +7,7 @@ from typing import overload
 
 import pandas as pd
 import structlog
-from lodkit import _Triple
+from lodkit.types import Triple as _Triple
 from pydantic import BaseModel
 from r11data.tabular.models import AuthorGroup, Person, _AuthoritySourceBase
 from r11data.tabular.utils.df_utils import Sheets

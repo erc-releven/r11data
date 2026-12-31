@@ -4,7 +4,8 @@ import itertools
 from collections.abc import Iterator
 from functools import partial
 
-from lodkit import _Triple, ttl
+from lodkit import ttl
+from lodkit.types import Triple as _Triple
 from pydantic import AnyUrl
 from r11data.tabular.models import Place
 from r11data.tabular.sources import geonames_json, pleiades_json

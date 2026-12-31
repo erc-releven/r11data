@@ -2,7 +2,8 @@ from collections.abc import Iterator
 import itertools
 import json
 
-from lodkit import NamespaceGraph, _Triple, ttl
+from lodkit import ttl
+from lodkit.types import Triple as _Triple
 from r11data.tabular.utils.rdf_utils import mkuri, r11spec, star
 from r11data.utils.paths import data_kekaumenos, output
 from r11data.utils.text import nfc
@@ -15,11 +16,6 @@ ORCID_SERVICE = "https://orcid.org/"
 ORCID_ALEKS = "0009-0007-1432-0127"
 aleks_uri = mkuri(ORCID_ALEKS, ORCID_SERVICE)
 aleks_orcid_uri = mkuri(crm.E42_Identifier, ORCID_ALEKS, ORCID_SERVICE)
-
-
-class KekaumenosGraph(NamespaceGraph):
-    crm = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
-    star = Namespace("https://r11.eu/ns/star/")
 
 
 def aleks_triples() -> Iterator[_Triple]:
@@ -73,7 +69,9 @@ def generate_kekaumenos_graph() -> Graph:
             *map(generate_relation_triples, json_data), aleks_triples()
         )
 
-        graph = KekaumenosGraph()
+        graph = Graph()
+        graph.bind("crm", crm)
+        graph.bind("star", "https://r11.eu/ns/star/")
 
         for triple in triples:
             graph.add(triple)

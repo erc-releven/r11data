@@ -90,7 +90,7 @@ def get_releven_kekaumenos_bindings():
     """
 
     response = httpx_run_sparql_query(
-        endpoint="https://graphdb.r11.eu/repositories/RELEVEN_2025", query=query
+        endpoint="https://graphdb.r11.eu/repositories/releven2026", query=query
     )
     bindings = get_bindings_from_response(response)
 

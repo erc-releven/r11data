@@ -2,7 +2,7 @@ import logging
 from collections.abc import Iterable, Iterator
 from functools import cached_property
 
-from lodkit import _Triple as Triple
+from lodkit.types import Triple
 from lodkit import ttl
 from r11data.tabular.models import DeathSheetModel
 from r11data.tabular.utils.rdf_utils import crm, mkuri, star

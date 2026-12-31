@@ -19,7 +19,7 @@ def _starlegs_create_count_log(count_mapping: dict[str, int], indent: int = 4) -
     output = io.StringIO()
 
     for key, value in count_mapping.items():
-        output.write(f"{' '*indent}{key}: {value}\n")
+        output.write(f"{' ' * indent}{key}: {value}\n")
 
     return output.getvalue()
 

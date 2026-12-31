@@ -7,18 +7,18 @@ requires-python = ">=3.12"
 readme = "README.md"
 dependencies = [
     "rdflib>=7.0.0,<8",
-    "rich>=13.7.1,<14",
+    "rich>=15.0.0,<16",
     "convertdate>=2.4.0,<3",
     "pydantic>=2.8.2,<3",
-    "toolz>=0.12.1,<0.13",
+    "toolz>=1.2.0,<2",
     "sparqlwrapper>=2.0.0,<3",
-    "pytz~=2024.1",
+    "pytz>=2026.6",
     "python-dotenv>=1.0.1,<2",
     "pydantic-settings>=2.5.2,<3",
     "hypothesis>=6.112.1,<7",
     "lxml>=5.3.1",
     "jinja2>=3.1.6",
-    "lodkit>=0.2.7",
+    "lodkit>=0.8.0,<0.9",
     "openpyxl>=3.1.5",
     "pydantic-extra-types>=2.10.5",
     "httpx>=0.28.1",
@@ -26,22 +26,27 @@ dependencies = [
     "python-calamine>=0.5.3",
     "sparqlx>=0.10.0",
     "typer>=0.24.1",
-    "pandas>=2.3.1",
+    "pandas>=2.3.3,<3",
     "numpy>=2.3.2",
     "polars>=1.39.3",
     "fastexcel>=0.19.0",
     "xlsxwriter>=3.2.9",
     "stamina>=25.2.0",
+    "loguru>=0.8.0",
     "wisskas>=0.1.0",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.3.3,<9",
-    "ruff>=0.6.6,<0.7",
+    "pytest>=9.2.0,<10",
+    "ruff>=0.17.8,<0.18",
 ]
 
 [tool.uv]
+
+[tool.ruff.lint]
+# keep it at the older Ruff defaults
+select = ["E4", "E7", "E9", "F"]
 
 [build-system]
 requires = ["hatchling"]

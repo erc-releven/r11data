@@ -4,7 +4,8 @@ import itertools
 from collections.abc import Iterator
 from functools import cached_property
 
-from lodkit import _Triple, ttl
+from lodkit import ttl
+from lodkit.types import Triple as _Triple
 from r11data.tabular.models import SocialRelationship
 from r11data.tabular.triple_generators.bases import _ModelRDFConverter
 from r11data.tabular.utils.date_parser import generate_date_triples

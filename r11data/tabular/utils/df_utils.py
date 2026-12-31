@@ -34,9 +34,11 @@ def load_df(
         for col in df_cleaned.columns:
             if df_cleaned[col].dtype == "object":
                 df_cleaned[col] = df_cleaned[col].apply(
-                    lambda x: re.sub(r"\s+", " ", str(x).strip())
-                    if pd.notna(x) and x is not None
-                    else x
+                    lambda x: (
+                        re.sub(r"\s+", " ", str(x).strip())
+                        if pd.notna(x) and x is not None
+                        else x
+                    )
                 )
 
         return df_cleaned

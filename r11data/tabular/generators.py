@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 
-from lodkit import _Triple as Triple
+from lodkit.types import Triple
 from r11data.tabular.models import (
     ActorGroup,
     AuthorGroup,

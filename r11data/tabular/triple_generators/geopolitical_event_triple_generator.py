@@ -3,7 +3,8 @@
 import itertools
 from collections.abc import Iterator
 
-from lodkit import _Triple, ttl
+from lodkit import ttl
+from lodkit.types import Triple as _Triple
 from r11data.tabular.models import (
     ActorGroup,
     AuthorityStatus,

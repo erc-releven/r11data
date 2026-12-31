@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from typing import Literal
 
 import convertdate
-from lodkit import _Triple
+from lodkit.types import Triple as _Triple
 from pydantic import BaseModel, model_validator
 from r11data.tabular.utils.rdf_utils import crm, r11spec
 from rdflib import RDFS
