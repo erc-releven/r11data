@@ -7,7 +7,7 @@ from lodkit import ttl
 from lodkit.types import Triple as _Triple
 from r11data.tabular.models import LeadSeals
 from r11data.tabular.triple_generators.bases import _ModelRDFConverter
-from r11data.tabular.utils.rdf_utils import crm, mkuri, r11spec, so, star
+from r11data.tabular.utils.rdf_utils import crm, r11spec, so, star
 from rdflib import RDF, RDFS, URIRef
 
 
@@ -23,7 +23,9 @@ class LeadSealsRDFConverter(_ModelRDFConverter[LeadSeals]):
             yield (URIRef(str(external_url)), so.ID7_matches, self.model.seal_uri)
 
     def seal_collection_triples(self) -> Iterator[_Triple]:
-        e13_crm_p46_uri = mkuri()
+        e13_crm_p46_uri = self.assertion_uri(
+            "P46", self.model.seal_collection_uri, self.model.seal_uri
+        )
 
         return ttl(
             e13_crm_p46_uri,

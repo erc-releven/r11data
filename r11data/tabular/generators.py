@@ -10,6 +10,7 @@ from r11data.tabular.models import (
     BirthAndDeath,
     Boulloteria,
     Correspondence,
+    Edition,
     GeopoliticalEvent,
     Journey,
     LeadSeals,
@@ -26,6 +27,7 @@ from r11data.tabular.triple_generators import (
     AuthorityStatusRDFConverter,
     BirthDeathEventRDFConverter,
     CorrespondenceRDFConverter,
+    EditionsRDFConverter,
     GeopoliticalEventRDFConverter,
     JourneysRDFConverter,
     OtherObjectsRDFConverter,
@@ -287,6 +289,39 @@ def text_publication_triples() -> Iterator[Triple]:
         lewis_text_publications_triple_generator,
         aleks_text_publications_triple_generator,
         marton_text_publications_triple_generator,
+    )
+
+
+##################################################
+#### Editions
+
+
+def edition_triples() -> Iterator[Triple]:
+    lewis_editions_triple_generator: TripleGenerator[Edition] = TripleGenerator(
+        focus_sheet=lewis_sheets.editions,
+        sheets=lewis_sheets,
+        model_type=Edition,
+        model_converter=EditionsRDFConverter,
+    )
+
+    aleks_editions_triple_generator: TripleGenerator[Edition] = TripleGenerator(
+        focus_sheet=aleks_sheets.editions,
+        sheets=aleks_sheets,
+        model_type=Edition,
+        model_converter=EditionsRDFConverter,
+    )
+
+    marton_editions_triple_generator: TripleGenerator[Edition] = TripleGenerator(
+        focus_sheet=marton_sheets.editions,
+        sheets=marton_sheets,
+        model_type=Edition,
+        model_converter=EditionsRDFConverter,
+    )
+
+    return TripleChain(
+        lewis_editions_triple_generator,
+        aleks_editions_triple_generator,
+        marton_editions_triple_generator,
     )
 
 

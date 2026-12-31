@@ -11,9 +11,10 @@ from r11data.tabular.utils.date_parser import generate_date_triples
 from r11data.tabular.utils.rdf_utils import (
     crm,
     mkuri,
+    r11_agent,
     star,
 )
-from rdflib import RDF, RDFS, URIRef
+from rdflib import RDF, RDFS
 
 
 class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
@@ -40,7 +41,9 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
         if (object_type := self.model.object_type) is None:
             return
 
-        e17_uri = mkuri()
+        # hashed according to policy
+        object_type_uri = mkuri(crm.E55_Type, object_type)
+        e17_uri = mkuri(crm.E17_Type_Assignment, self.model.object_uri, object_type_uri)
 
         yield from ttl(
             e17_uri,
@@ -49,7 +52,7 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
             (
                 crm.P42_assigned,
                 ttl(
-                    mkuri("Object type", object_type),  # hashed according to policy
+                    object_type_uri,
                     (RDF.type, crm.E55_Type),
                     (RDFS.label, object_type),
                 ),
@@ -61,13 +64,13 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
             return
 
         yield from ttl(
-            mkuri(),
+            mkuri(crm.E15_Identifier_Assignment, external_id, r11_agent),
             (RDF.type, crm.E15_Identifier_Assignment),
             (crm.P140_assigned_attribute_to, self.model.object_uri),
             (
                 crm.P37_assigned,
                 ttl(
-                    mkuri(crm.E42_Identifier, str(external_id), "https://r11.eu/"),
+                    mkuri(crm.E42_Identifier, external_id, r11_agent),
                     (RDF.type, crm.E42_Identifier),
                     (
                         crm.P190_has_symbolic_content,
@@ -75,11 +78,13 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
                     ),
                 ),
             ),
-            (crm.P14_carried_out_by, URIRef("https://r11.eu")),
+            (crm.P14_carried_out_by, r11_agent),
         )
 
     def object_creation_triples(self) -> Iterator[_Triple]:
-        e13_crm_p108_uri = mkuri()
+        e13_crm_p108_uri = self.assertion_uri(
+            "P108", self.model.object_production_uri, self.model.object_uri
+        )
 
         yield from ttl(
             e13_crm_p108_uri,
@@ -97,8 +102,10 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
         if (creation_date := self.model.creation_date) is None:
             return
 
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], creation_date)
+        e13_crm_p4_uri = self.assertion_uri(
+            "P4", self.model.object_production_uri, e52_uri
+        )
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -125,7 +132,9 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
         if creation_location_model is None:
             return
 
-        e13_crm_p7_uri = mkuri()
+        e13_crm_p7_uri = self.assertion_uri(
+            "P7", self.model.object_production_uri, creation_location_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p7_uri,
@@ -140,7 +149,9 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
         if (material := self.model.material) is None:
             return
 
-        e13_crm_p45_uri = mkuri()
+        e13_crm_p45_uri = self.assertion_uri(
+            "P45", self.model.object_uri, mkuri(crm.E57_Material, material)
+        )
 
         yield from ttl(
             e13_crm_p45_uri,
@@ -149,7 +160,7 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
             (
                 crm.P141_assigned,
                 ttl(
-                    mkuri("Material", material),
+                    mkuri(crm.E57_Material, material),
                     (RDF.type, crm.E57_Material),
                     (RDFS.label, material),
                 ),
@@ -173,7 +184,9 @@ class OtherObjectsRDFConverter(_ModelRDFConverter[OtherObjects]):
         if bears_text_model is None:
             return
 
-        e13_crm_128_uri = mkuri()
+        e13_crm_128_uri = self.assertion_uri(
+            "P128", self.model.object_uri, bears_text_model.text_expression_uri
+        )
 
         yield from ttl(
             e13_crm_128_uri,

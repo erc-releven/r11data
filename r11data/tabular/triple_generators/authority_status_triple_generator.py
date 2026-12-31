@@ -20,7 +20,9 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
         return person_model.person_uri
 
     def base_triples(self) -> Iterator[_Triple]:
-        e13_aaao_zp96_uri = mkuri()
+        e13_aaao_zp96_uri = self.assertion_uri(
+            "ZP96", self.model.status_uri, self.person_uri
+        )
 
         yield from ttl(
             e13_aaao_zp96_uri,
@@ -42,10 +44,17 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
         if (status_type := self.model.authority_status_type) is None:
             return
 
-        authority_type_uri: URIRef = mkuri("Authority status type", status_type)
+        authority_type_uri: URIRef = mkuri(
+            r11spec.Authority_Status_Type, status_type
+        )
 
         yield from ttl(
-            mkuri(),
+            mkuri(
+                crm.E17_Type_Assignment,
+                self.model.status_uri,
+                authority_type_uri,
+                self.sheets.owner_id,
+            ),
             (RDF.type, crm.E17_Type_Assignment),
             (crm.P14_carried_out_by, self.sheets.owner_id),
             (crm.P41_classified, self.model.status_uri),
@@ -65,10 +74,14 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
 
         authority_model = self.get_person_data(authority)
 
-        e13_aaao_zp42_uri, e13_crm_p14_uri, ze13_speech_act_uri = (
-            mkuri(),
-            mkuri(),
-            mkuri(),
+        ze13_speech_act_uri = mkuri(
+            aaao.ZE13_Speech_Act, self.model.status_uri, authority_model.person_uri
+        )
+        e13_aaao_zp42_uri = self.assertion_uri(
+            "ZP42", ze13_speech_act_uri, self.model.status_uri
+        )
+        e13_crm_p14_uri = self.assertion_uri(
+            "P14", ze13_speech_act_uri, authority_model.person_uri
         )
 
         yield from ttl(
@@ -96,13 +109,15 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
         if (geopgrahic_scope := self.model.geographic_scope) is None:
             return
 
-        e13_aaao_zp114_uri = mkuri()
         site_model: Place = self.lookup(
             sheet=self.sheets.places,
             model=Place,
             column="Reference name",
             key=geopgrahic_scope,
             strict=True,
+        )
+        e13_aaao_zp114_uri = self.assertion_uri(
+            "ZP114", self.model.status_uri, site_model.place_uri
         )
 
         yield from ttl(
@@ -123,8 +138,8 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
         if not (temporal_start or temporal_end):
             return
 
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], temporal_start, temporal_end)
+        e13_crm_p4_uri = self.assertion_uri("P4", self.model.status_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -138,6 +153,8 @@ class AuthorityStatusRDFConverter(_ModelRDFConverter[AuthorityStatus]):
 
         if temporal_end:
             yield from generate_date_triples(e52_uri, temporal_end)
+
+        yield from self.authority_passage_triples(e13_crm_p4_uri)
 
     def __iter__(self) -> Iterator:
         return itertools.chain(

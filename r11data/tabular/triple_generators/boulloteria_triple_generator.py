@@ -5,10 +5,10 @@ from collections.abc import Iterator
 
 from lodkit import ttl
 from lodkit.types import Triple as _Triple
-from r11data.tabular.models import Boulloteria, LeadSeals, Person
+from r11data.tabular.models import Boulloteria, LeadSeals
 from r11data.tabular.triple_generators.bases import _ModelRDFConverter
 from r11data.tabular.utils.date_parser import generate_date_triples
-from r11data.tabular.utils.rdf_utils import crm, mkuri, r11spec, so, star
+from r11data.tabular.utils.rdf_utils import crm, mkuri, r11_agent, r11spec, so, star
 from rdflib import RDF, RDFS, URIRef
 
 
@@ -28,7 +28,9 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
             )
 
     def id_assertion_triples(self) -> Iterator[_Triple]:
-        e15_uri = mkuri()
+        agent = self.authority_uri or r11_agent
+        title = self.model.boulloterion_title
+        e15_uri = mkuri(crm.E15_Identifier_Assignment, title, agent)
 
         yield from ttl(
             e15_uri,
@@ -37,7 +39,7 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
             (
                 crm.P37_assigned,
                 ttl(
-                    self.model.identifier_uri,
+                    mkuri(crm.E42_Identifier, title, agent),
                     (RDF.type, crm.E42_Identifier),
                     (
                         crm.P190_has_symbolic_content,
@@ -50,7 +52,9 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
         yield from self.authority_passage_triples(e15_uri)
 
     def production_assertion_triples(self) -> Iterator[_Triple]:
-        e13_crm_p108_uri = mkuri()
+        e13_crm_p108_uri = self.assertion_uri(
+            "P108", self.model.boulloterion_uri, self.model.boulloterion_production_uri
+        )
 
         yield from ttl(
             e13_crm_p108_uri,
@@ -62,8 +66,10 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
         yield from self.authority_passage_triples(e13_crm_p108_uri)
 
     def production_time_span_assertion_triples(self) -> Iterator[_Triple]:
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], self.model.dating)
+        e13_crm_p4_uri = self.assertion_uri(
+            "P4", self.model.boulloterion_production_uri, e52_uri
+        )
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -87,7 +93,9 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
         if seal_model is None:
             return
 
-        e13_spec_l1_uri = mkuri()
+        e13_spec_l1_uri = self.assertion_uri(
+            "L1", self.model.boulloterion_uri, seal_model.seal_uri
+        )
 
         yield from ttl(
             e13_spec_l1_uri,
@@ -99,9 +107,16 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
         yield from self.authority_passage_triples(e13_spec_l1_uri)
 
     def ownership_triples(self) -> Iterator[_Triple]:
-        e13_crm_p24_uri, e13_crm_p4_uri = mkuri(), mkuri()
-        ownership_uri = mkuri()
-        e52_uri = mkuri()
+        owner = self.model.owner
+        owner_uri = self.get_person_data(person_id=owner).person_uri if owner else None
+        ownership_uri = mkuri(
+            crm.E8_Acquisition, self.model.boulloterion_uri, owner_uri
+        )
+        e52_uri = mkuri(crm["E52_Time-Span"], self.model.dating)
+        e13_crm_p24_uri = self.assertion_uri(
+            "P24", ownership_uri, self.model.boulloterion_uri
+        )
+        e13_crm_p4_uri = self.assertion_uri("P4", ownership_uri, e52_uri)
 
         # ownership: base
         yield from ttl(
@@ -135,17 +150,16 @@ class BoulloteriaRDFConverter(_ModelRDFConverter[Boulloteria]):
         yield from self.authority_passage_triples(e13_crm_p4_uri)
 
         # ownership: owner
-        if (owner := self.model.owner) is None:
+        if owner_uri is None:
             return
 
-        owner_model: Person = self.get_person_data(person_id=owner)
-        e13_crm_p22 = mkuri()
+        e13_crm_p22 = self.assertion_uri("P22", ownership_uri, owner_uri)
 
         yield from ttl(
             e13_crm_p22,
             (RDF.type, star.E13_crm_P22),
             (crm.P140_assigned_attribute_to, ownership_uri),
-            (crm.P141_assigned, owner_model.person_uri),
+            (crm.P141_assigned, owner_uri),
         )
 
         yield from self.authority_passage_triples(e13_crm_p22)

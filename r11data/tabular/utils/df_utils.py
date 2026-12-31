@@ -3,6 +3,7 @@ from functools import cached_property
 from typing import Any
 
 import pandas as pd
+from r11data.utils.text import nfc
 from rdflib import URIRef
 
 
@@ -35,7 +36,7 @@ def load_df(
             if df_cleaned[col].dtype == "object":
                 df_cleaned[col] = df_cleaned[col].apply(
                     lambda x: (
-                        re.sub(r"\s+", " ", str(x).strip())
+                        re.sub(r"\s+", " ", nfc(x).strip()) or None
                         if pd.notna(x) and x is not None
                         else x
                     )
@@ -82,11 +83,29 @@ class Sheets:
     def actor_groups(self) -> pd.DataFrame:
         return self.load_sheet(sheet_name="Actor groups")
 
+    # the 'Text publications' sheet is really both text expressions and their
+    # publications. Disambiguate these into two Sheet properties.
     @cached_property
     def text_publications(self) -> pd.DataFrame:
-        return self.load_sheet(
-            sheet_name="Text publications",
-            required_columns=["Text identifier", "Source text/publication"],
+        return self._load_text_publications(
+            required_columns=["Text identifier", "Source text/publication"]
+        )
+
+    @cached_property
+    def editions(self) -> pd.DataFrame:
+        return self._load_text_publications(
+            required_columns=["Text identifier", "Edition"]
+        )
+
+    def _load_text_publications(self, required_columns: list[str]) -> pd.DataFrame:
+        df = self.load_sheet(
+            sheet_name="Text publications", required_columns=required_columns
+        )
+        # Temporary workaround: the text identifier stands in for "Undefined" editions.
+        return df.assign(
+            Edition=df["Edition"].mask(
+                df["Edition"] == "Undefined", df["Text identifier"]
+            )
         )
 
     @cached_property

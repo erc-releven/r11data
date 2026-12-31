@@ -43,7 +43,7 @@ def _serialize(
 ) -> str | None:
     coord = coordinate_model(url=url)
     try:
-        return coord.model_dump_json(include={"coordinates"})
+        return coord.model_dump_json(include={"coordinates", "representative_point"})
     except Exception as exc:
         print(f"Serialization error for {url}: {exc}")
         return None

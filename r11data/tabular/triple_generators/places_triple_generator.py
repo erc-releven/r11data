@@ -2,16 +2,20 @@
 
 import itertools
 from collections.abc import Iterator
-from functools import partial
 
 from lodkit import ttl
 from lodkit.types import Triple as _Triple
 from pydantic import AnyUrl
 from r11data.tabular.models import Place
-from r11data.tabular.sources import geonames_json, pleiades_json
+from r11data.tabular.sources import (
+    geonames_json,
+    pleiades_json,
+    pleiades_points,
+    wikidata_json,
+)
 from r11data.tabular.triple_generators.bases import _ModelRDFConverter
-from r11data.tabular.utils.coordinates import serialize_coordinates
-from r11data.tabular.utils.rdf_utils import crm, lrm, mkuri, star
+from r11data.tabular.utils.coordinates import point_wkt, serialize_coordinates
+from r11data.tabular.utils.rdf_utils import aaao, crm, lrm, mkuri, r11spec, star
 from rdflib import RDF, RDFS, Literal, URIRef
 
 
@@ -99,7 +103,9 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
         if incorporated_place_model is None:
             return
 
-        e13_crm_p89_uri = mkuri()
+        e13_crm_p89_uri = self.assertion_uri(
+            "P89", self.model.place_uri, incorporated_place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p89_uri,
@@ -115,8 +121,14 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
         if (place_type := self.model.place_type) is None:
             return
 
-        e17_uri = mkuri()
-        place_type_uri = mkuri("Place type", place_type)
+        place_type_uri = mkuri(r11spec.Place_Type, place_type)
+        e17_uri = mkuri(
+            crm.E17_Type_Assignment,
+            self.model.place_uri,
+            place_type_uri,
+            self.authority_uri,
+            self.passage_uri,
+        )
 
         yield from ttl(
             e17_uri,
@@ -124,7 +136,11 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
             (crm.P41_classified, self.model.place_uri),
             (
                 crm.P42_assigned,
-                ttl(place_type_uri, (RDF.type, crm.E55_Type), (RDFS.label, place_type)),
+                ttl(
+                    place_type_uri,
+                    (RDF.type, r11spec.Place_Type),
+                    (RDFS.label, place_type),
+                ),
             ),
         )
 
@@ -147,7 +163,9 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
         if place_succession_model is None:
             return
 
-        e13_spec_l3_uri = mkuri()
+        e13_spec_l3_uri = self.assertion_uri(
+            "L3", self.model.place_uri, place_succession_model.place_uri
+        )
 
         yield from ttl(
             e13_spec_l3_uri,
@@ -163,14 +181,21 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
         if (population_group := self.model.had_population_group) is None:
             return
 
-        e13_crm_p53_uri = mkuri()
+        population_uri = mkuri("Population label", population_group)
+        e13_crm_p53_uri = self.assertion_uri(
+            "P53", population_uri, self.model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p53_uri,
             (RDF.type, star.E13_crm_P53),
             (
                 crm.P140_assigned_attribute_to,
-                mkuri("Population label", population_group),
+                ttl(
+                    population_uri,
+                    (RDF.type, aaao.ZE37_Population),
+                    (RDFS.label, population_group),
+                ),
             ),
             (crm.P141_assigned, self.model.place_uri),
         )
@@ -178,170 +203,136 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
         # authority + passage triples
         yield from self.authority_passage_triples(e13_crm_p53_uri)
 
-    def spatio_temporal_existence_triples(self) -> Iterator[_Triple]:
-        e92_base_uri = mkuri()
-        coordinates, begin, end = map(
-            partial(getattr, self.model),
-            ["location_coordinates", "earliest_existence", "latest_existence"],
-        )
+    def gazetteer_link_triples(self) -> Iterator[_Triple]:
+        """Assert that a place is identical to its gazetteer entries."""
+        for gazetteer_id in (
+            self.model.pleiades_id,
+            self.model.geonames_id,
+            self.model.wikidata_id,
+        ):
+            if gazetteer_id is None:
+                continue
 
-        def spatio_temporal_base_triples() -> Iterator[_Triple]:
-            e13_crm_p196_uri: URIRef = mkuri()
-
-            return ttl(
-                e13_crm_p196_uri,
-                (RDF.type, star.E13_crm_P196),
-                (crm.P140_assigned_attribute_to, self.model.place_uri),
-                (
-                    crm.P141_assigned,
-                    ttl(e92_base_uri, (RDF.type, crm.E92_Spacetime_Volume)),
-                ),
-                (crm.P14_carried_out_by, self.model.service),
+            gazetteer_uri = URIRef(str(gazetteer_id))
+            e13_so_id8_uri = self.assertion_uri(
+                "ID8", self.model.place_uri, gazetteer_uri
             )
 
-        def spatio_temporal_base_coordinates_tripes() -> Iterator[_Triple]:
-            if coordinates is None:
-                return
-
-            e13_crm_p161_uri: URIRef = mkuri()
-
             yield from ttl(
-                e13_crm_p161_uri,
-                (RDF.type, star.E13_crm_P161),
-                (crm.P140_assigned_attribute_to, e92_base_uri),
-                (
-                    crm.P141_assigned,
-                    ttl(
-                        mkuri(),
-                        (RDF.type, crm.E53_Place),
-                        (
-                            crm.P53i_is_former_or_current_location_of,
-                            self.model.place_uri,
-                        ),
-                        (
-                            crm.P168_place_is_defined_by,
-                            Literal(
-                                serialize_coordinates(coordinates), datatype=RDF.JSON
-                            ),
-                        ),
-                    ),
-                ),
-                (crm.P14_carried_out_by, self.model.service),
-            )
-
-        def temporal_triples() -> Iterator[_Triple]:
-            """Note: Temporal references are currently not translated to Julian days.
-
-            Currently, `Earliest existence` and `Latest existence` fields are never defined,
-            so this is actually not relevant; if those fields ever were defined, one would
-            need to see if existing Julian day converters are able to convert whatever data
-            is defined in the table fields.
-            """
-
-            e52_uri: URIRef = mkuri()
-            e13_crm_p160_uri: URIRef = mkuri()
-
-            yield from ttl(
-                e13_crm_p160_uri,
-                (RDF.type, star.E13_crm_P160),
-                (crm.P140_assigned_attribute_to, e92_base_uri),
-                (crm.P141_assigned, ttl(e52_uri, (RDF.type, crm["E52_Time-Span"]))),
-            )
-
-            if begin or end:
-                label = f"{begin or ''} - {end or ''}".strip()
-                yield (e52_uri, RDFS.label, Literal(label))
-
-            if begin is not None:
-                yield (e52_uri, crm.P82a_begin_of_the_begin, Literal(begin))
-
-            if end is not None:
-                yield (e52_uri, crm.P82b_end_of_the_end, Literal(end))
-
-            # authority + passage triples
-            yield from self.authority_passage_triples(e13_crm_p160_uri)
-
-        def _assert_coordinates(
-            coordinates_json: bytes, authority_uri: URIRef | None = None
-        ) -> Iterator[_Triple]:
-            """Helper for _spatio_definition_triples generator."""
-
-            e27_uri: URIRef = mkuri(self.model.reference_name, str(authority_uri))
-            e92_uri: URIRef = mkuri()
-
-            yield (e92_uri, RDF.type, crm.E92_Spacetime_Volume)
-
-            yield from ttl(
-                mkuri(),
+                e13_so_id8_uri,
                 (RDF.type, star.E13_so_ID8),
-                (
-                    crm.P140_assigned_attribute_to,
-                    ttl(e27_uri, (RDF.type, crm.E27_Site)),
-                ),
-                (crm.P141_assigned, self.model.place_uri),
-                (crm.P14_carried_out_by, self.model.service),
+                (crm.P140_assigned_attribute_to, self.model.place_uri),
+                (crm.P141_assigned, ttl(gazetteer_uri, (RDF.type, crm.E27_Site))),
             )
 
-            yield from ttl(
-                mkuri(),
-                (RDF.type, star.E13_crm_P196),
-                (crm.P140_assigned_attribute_to, e27_uri),
-                (crm.P141_assigned, e92_uri),
-                (crm.P14_carried_out_by, authority_uri),
-            )
+            yield from self.authority_passage_triples(e13_so_id8_uri)
 
-            yield from ttl(
-                mkuri(),
-                (RDF.type, star.E13_crm_P161),
-                (crm.P140_assigned_attribute_to, e92_uri),
-                (
-                    crm.P141_assigned,
-                    ttl(
-                        mkuri(),
-                        (RDF.type, crm.E53_Place),
-                        (crm.P53i_is_former_or_current_location_of, e27_uri),
-                        (
-                            crm.P168_place_is_defined_by,
-                            Literal(coordinates_json, datatype=RDF.JSON),
-                        ),
+    @staticmethod
+    def _location_triples(
+        site_uri: URIRef,
+        coordinates_json: str,
+        authority_uri: URIRef,
+        point_json: str | None = None,
+    ) -> Iterator[_Triple]:
+        """Assert the coordinates of a site, via its spacetime volume.
+
+        The location is identified by a point: `point_json` if given (needed if the
+        coordinates are a line or an area), otherwise the coordinates themselves.
+        """
+        e92_uri = mkuri(crm.E92_Spacetime_Volume, site_uri, authority_uri)
+        e53_uri = mkuri(crm.E53_Place, point_wkt(point_json or coordinates_json))
+
+        yield from ttl(
+            mkuri("P196", site_uri, e92_uri, authority_uri),
+            (RDF.type, star.E13_crm_P196),
+            (crm.P140_assigned_attribute_to, site_uri),
+            (crm.P141_assigned, ttl(e92_uri, (RDF.type, crm.E92_Spacetime_Volume))),
+            (crm.P14_carried_out_by, authority_uri),
+        )
+
+        yield from ttl(
+            mkuri("P161", e92_uri, e53_uri, authority_uri),
+            (RDF.type, star.E13_crm_P161),
+            (crm.P140_assigned_attribute_to, e92_uri),
+            (
+                crm.P141_assigned,
+                ttl(
+                    e53_uri,
+                    (RDF.type, crm.E53_Place),
+                    (crm.P53i_is_former_or_current_location_of, site_uri),
+                    (
+                        crm.P168_place_is_defined_by,
+                        Literal(coordinates_json, datatype=RDF.JSON),
                     ),
                 ),
+            ),
+            (crm.P14_carried_out_by, authority_uri),
+        )
+
+    def location_triples(self) -> Iterator[_Triple]:
+        """Generate the coordinates given in the sheet and in the gazetteers."""
+        if (coordinates := self.model.location_coordinates) is not None:
+            yield from self._location_triples(
+                self.model.place_uri,
+                serialize_coordinates(coordinates),
+                self.model.service,
             )
 
-        def spatial_triples() -> Iterator[_Triple]:
-            if (pleiades_id := self.model.pleiades_id) is not None:
-                coordinates_json = pleiades_json.get(pleiades_id)  # pyright: ignore
+        for gazetteer_id, gazetteer_json, gazetteer_agent in (
+            (self.model.pleiades_id, pleiades_json, self.f11_pleiades_uri),
+            (self.model.geonames_id, geonames_json, self.f11_geonames_uri),
+            (self.model.wikidata_id, wikidata_json, self.f11_wikidata_uri),
+        ):
+            if coordinates_json := gazetteer_json.get(gazetteer_id):
+                yield from self._location_triples(
+                    URIRef(str(gazetteer_id)),
+                    coordinates_json,
+                    gazetteer_agent,
+                    pleiades_points.get(gazetteer_id),
+                )
 
-                if coordinates_json:
-                    yield from _assert_coordinates(
-                        coordinates_json=coordinates_json,
-                        authority_uri=self.f11_pleiades_uri,
-                    )
+    def temporal_existence_triples(self) -> Iterator[_Triple]:
+        """Note: Temporal references are currently not translated to Julian days.
 
-            if (geonames_id := self.model.geonames_id) is not None:
-                coordinates_json = geonames_json.get(geonames_id)
+        Currently, `Earliest existence` and `Latest existence` fields are never defined,
+        so this is actually not relevant; if those fields ever were defined, one would
+        need to see if existing Julian day converters are able to convert whatever data
+        is defined in the table fields.
+        """
+        begin, end = self.model.earliest_existence, self.model.latest_existence
+        if not (begin or end):
+            return
 
-                if coordinates_json:
-                    yield from _assert_coordinates(
-                        coordinates_json=coordinates_json,
-                        authority_uri=self.f11_geonames_uri,
-                    )
+        agent = self.model.service
+        e92_uri = mkuri(crm.E92_Spacetime_Volume, self.model.place_uri, agent)
+        e52_uri = mkuri(crm["E52_Time-Span"], begin, end)
+        e13_crm_p160_uri = self.assertion_uri("P160", e92_uri, e52_uri)
 
-            if (wikidata_id := self.model.wikidata_id) is not None:
-                coordinates_json = geonames_json.get(wikidata_id)
-
-                if coordinates_json:
-                    yield from _assert_coordinates(
-                        coordinates_json=coordinates_json,
-                        authority_uri=self.f11_wikidata_uri,
-                    )
-
-        return itertools.chain(
-            spatio_temporal_base_triples(),
-            spatio_temporal_base_coordinates_tripes(),
-            temporal_triples(),
-            spatial_triples(),
+        yield from ttl(
+            mkuri("P196", self.model.place_uri, e92_uri, agent),
+            (RDF.type, star.E13_crm_P196),
+            (crm.P140_assigned_attribute_to, self.model.place_uri),
+            (crm.P141_assigned, ttl(e92_uri, (RDF.type, crm.E92_Spacetime_Volume))),
+            (crm.P14_carried_out_by, agent),
         )
+
+        yield from ttl(
+            e13_crm_p160_uri,
+            (RDF.type, star.E13_crm_P160),
+            (crm.P140_assigned_attribute_to, e92_uri),
+            (crm.P141_assigned, ttl(e52_uri, (RDF.type, crm["E52_Time-Span"]))),
+        )
+
+        yield (e52_uri, RDFS.label, Literal(f"{begin or ''} - {end or ''}".strip()))
+
+        if begin is not None:
+            yield (e52_uri, crm.P82a_begin_of_the_begin, Literal(begin))
+
+        if end is not None:
+            yield (e52_uri, crm.P82b_end_of_the_end, Literal(end))
+
+        # authority + passage triples
+        yield from self.authority_passage_triples(e13_crm_p160_uri)
 
     def __iter__(self) -> Iterator[_Triple]:
         return itertools.chain(
@@ -351,5 +342,7 @@ class PlaceRDFConverter(_ModelRDFConverter[Place]):
             self.place_type_triples(),
             self.place_succession_triples(),
             self.place_population_triples(),
-            self.spatio_temporal_existence_triples(),
+            self.gazetteer_link_triples(),
+            self.location_triples(),
+            self.temporal_existence_triples(),
         )

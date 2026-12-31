@@ -21,10 +21,11 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
         )
 
     def letter_triples(self) -> Iterator[_Triple]:
-        e13_crm_p128_uri, e13_spec_l2_uri, e13_crm_p106 = (
-            mkuri(),
-            mkuri(),
-            mkuri(),
+        e13_crm_p128_uri = self.assertion_uri(
+            "P128", self.model.correspondence_uri, self.model.letter_uri
+        )
+        e13_crm_p106 = self.assertion_uri(
+            "P106", self.model.letter_uri, self.model.text_uri
         )
 
         yield from ttl(
@@ -65,6 +66,9 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
         # to whom (optional)
         if (to_whom := self.model.to_whom) is not None:
             person_model = self.get_person_data(to_whom)
+            e13_spec_l2_uri = self.assertion_uri(
+                "L2", self.model.letter_uri, person_model.person_uri
+            )
 
             yield from ttl(
                 e13_spec_l2_uri,
@@ -77,7 +81,9 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
             yield from self.authority_passage_triples(e13_spec_l2_uri)
 
     def dispatch_triples(self) -> Iterator[_Triple]:
-        e13_crm_p25_uri = mkuri()
+        e13_crm_p25_uri = self.assertion_uri(
+            "P25", self.model.dispatch_uri, self.model.correspondence_uri
+        )
 
         yield from ttl(
             e13_crm_p25_uri,
@@ -94,14 +100,16 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
 
         # dispatch from
         if (where_sent := self.model.where_sent) is not None:
-            e13_pwro_wp13_uri = mkuri()
-
             where_sent_model: Place = self.lookup(
                 sheet=self.sheets.places,
                 model=Place,
                 column="Reference name",
                 key=where_sent,
                 strict=True,
+            )
+
+            e13_pwro_wp13_uri = self.assertion_uri(
+                "WP13", self.model.dispatch_uri, where_sent_model.place_uri
             )
 
             yield from ttl(
@@ -123,8 +131,6 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
 
         # dispatch from to
         if (where_received := self.model.where_received) is not None:
-            e13_pwro_wp4_uri = mkuri()
-
             where_received_model: Place = self.lookup(
                 sheet=self.sheets.places,
                 model=Place,
@@ -133,8 +139,12 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
                 strict=True,
             )
 
+            e13_pwro_wp9_uri = self.assertion_uri(
+                "WP9", self.model.dispatch_uri, where_received_model.place_uri
+            )
+
             yield from ttl(
-                e13_pwro_wp4_uri,
+                e13_pwro_wp9_uri,
                 (RDF.type, star.E13_pwro_WP9),
                 (crm.P140_assigned_attribute_to, self.model.dispatch_uri),
                 (
@@ -148,15 +158,15 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
             )
 
             # authority + passage triples
-            yield from self.authority_passage_triples(e13_pwro_wp4_uri)
+            yield from self.authority_passage_triples(e13_pwro_wp9_uri)
 
     def dispatch_date_assertion_triples(self) -> Iterator[_Triple]:
         """Note: `When received` is currently not defined in the model."""
         if (when_sent := self.model.when_sent) is None:
             return
 
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], when_sent)
+        e13_crm_p4_uri = self.assertion_uri("P4", self.model.dispatch_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -166,6 +176,7 @@ class CorrespondenceRDFConverter(_ModelRDFConverter[Correspondence]):
         )
 
         yield from generate_date_triples(e52_uri, when_sent)
+        yield from self.authority_passage_triples(e13_crm_p4_uri)
 
     def __iter__(self) -> Iterator[_Triple]:
         return itertools.chain(

@@ -35,7 +35,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if who_travelled_model is None:
             return
 
-        e13_pwro_wp7_uri = mkuri()
+        e13_pwro_wp7_uri = self.assertion_uri(
+            "WP7", self.model.voyage_uri, who_travelled_model.person_uri
+        )
 
         yield from ttl(
             e13_pwro_wp7_uri,
@@ -55,8 +57,8 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if (start_date := self.model.start_date) is None:
             return
 
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], start_date)
+        e13_crm_p4_uri = self.assertion_uri("P4", self.model.voyage_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -83,7 +85,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if authority_model is None:
             return
 
-        e13_aaao_zp75_uri = mkuri()
+        e13_aaao_zp75_uri = self.assertion_uri(
+            "ZP75", authority_model.status_uri, self.model.voyage_uri
+        )
 
         yield from ttl(
             e13_aaao_zp75_uri,
@@ -112,7 +116,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if des_origin_place_model is None:
             return
 
-        e13_pwro_wp13_uri = mkuri()
+        e13_pwro_wp13_uri = self.assertion_uri(
+            "WP13", self.model.voyage_uri, des_origin_place_model.place_uri
+        )
 
         yield from ttl(
             e13_pwro_wp13_uri,
@@ -138,7 +144,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if des_destination_place_model is None:
             return
 
-        e13_pwro_WP9 = mkuri()
+        e13_pwro_WP9 = self.assertion_uri(
+            "WP9", self.model.voyage_uri, des_destination_place_model.place_uri
+        )
 
         yield from ttl(
             e13_pwro_WP9,
@@ -164,7 +172,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if real_origin_place_model is None:
             return
 
-        e13_crm_p27_uri = mkuri()
+        e13_crm_p27_uri = self.assertion_uri(
+            "P27", self.model.voyage_uri, real_origin_place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p27_uri,
@@ -190,7 +200,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if real_destination_place_model is None:
             return
 
-        e13_crm_p26_uri = mkuri()
+        e13_crm_p26_uri = self.assertion_uri(
+            "P26", self.model.voyage_uri, real_destination_place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p26_uri,
@@ -199,11 +211,15 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
             (crm.P141_assigned, real_destination_place_model.place_uri),
         )
 
+        yield from self.authority_passage_triples(e13_crm_p26_uri)
+
     ##################################################
 
     #### Visit assertions
     def visit_assertion_triples(self) -> Iterable[_Triple]:
-        e13_crm_p9_uri = mkuri()
+        e13_crm_p9_uri = self.assertion_uri(
+            "P9", self.model.voyage_uri, self.model.visit_uri
+        )
 
         yield from ttl(
             e13_crm_p9_uri,
@@ -221,8 +237,8 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if (visited_when := self.model.visited_when) is None:
             return
 
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], visited_when)
+        e13_crm_p4_uri = self.assertion_uri("P4", self.model.visit_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -249,7 +265,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if visited_place_model is None:
             return
 
-        e13_pwro_wp14_uri = mkuri()
+        e13_pwro_wp14_uri = self.assertion_uri(
+            "WP14", self.model.visit_uri, visited_place_model.place_uri
+        )
 
         yield from ttl(
             e13_pwro_wp14_uri,
@@ -270,7 +288,9 @@ class JourneysRDFConverter(_ModelRDFConverter[Journey]):
         if person_model is None:
             return
 
-        e13_crm_p14_uri = mkuri()
+        e13_crm_p14_uri = self.assertion_uri(
+            "P14", self.model.visit_uri, person_model.person_uri
+        )
 
         yield from ttl(
             e13_crm_p14_uri,

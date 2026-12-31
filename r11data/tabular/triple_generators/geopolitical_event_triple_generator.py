@@ -19,10 +19,11 @@ from r11data.tabular.utils.rdf_utils import (
     crm,
     mkuri,
     pwro,
+    r11_agent,
     r11spec,
     star,
 )
-from rdflib import RDF, RDFS, URIRef
+from rdflib import RDF, RDFS
 
 
 class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
@@ -34,8 +35,8 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         )
 
     def event_time_assertion_triples(self) -> Iterator[_Triple]:
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], self.model.event_date)
+        e13_crm_p4_uri = self.assertion_uri("P4", self.model.event_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -48,7 +49,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         yield from self.authority_passage_triples(e13_crm_p4_uri)
 
     def attack_event_assertion_triples(self) -> Iterator[_Triple]:
-        e13_crm_p9_uri = mkuri()
+        e13_crm_p9_uri = self.assertion_uri(
+            "P9", self.model.event_uri, self.model.attack_event_uri
+        )
 
         yield from ttl(
             e13_crm_p9_uri,
@@ -63,12 +66,17 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         yield from self.authority_passage_triples(e13_crm_p9_uri)
 
     def event_type_assertion_triples(self) -> Iterator[_Triple]:
-        e17_uri = mkuri()
+        e17_uri = mkuri(
+            crm.E17_Type_Assignment,
+            self.model.event_uri,
+            self.model.event_type_uri,
+            r11_agent,
+        )
 
         yield from ttl(
             e17_uri,
             (RDF.type, crm.E17_Type_Assignment),
-            (crm.P14_carried_out_by, URIRef("https://r11.eu/")),
+            (crm.P14_carried_out_by, r11_agent),
             (crm.P41_classified, self.model.event_uri),
             (
                 crm.P42_assigned,
@@ -91,7 +99,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         if involved_person_model is None:
             return
 
-        e13_crm_p14_uri = mkuri()
+        e13_crm_p14_uri = self.assertion_uri(
+            "P14", self.model.event_uri, involved_person_model.person_uri
+        )
 
         yield from ttl(
             e13_crm_p14_uri,
@@ -109,7 +119,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         if (combatant_model := self.get_person_data(combatant, strict=False)) is None:
             return
 
-        e13_pwro_wp16 = mkuri()
+        e13_pwro_wp16 = self.assertion_uri(
+            "WP16", self.model.attack_event_uri, combatant_model.person_uri
+        )
 
         yield from ttl(
             e13_pwro_wp16,
@@ -135,7 +147,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         if combatant_group_model is None:
             return
 
-        e13_pwro_wp16 = mkuri()
+        e13_pwro_wp16 = self.assertion_uri(
+            "WP16", self.model.attack_event_uri, combatant_group_model.group_uri
+        )
 
         yield from ttl(
             e13_pwro_wp16,
@@ -161,7 +175,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         if challenge_model is None:
             return
 
-        e13_aaao_zp100_uri = mkuri()
+        e13_aaao_zp100_uri = self.assertion_uri(
+            "ZP100", self.model.attack_event_uri, challenge_model.status_uri
+        )
 
         yield from ttl(
             e13_aaao_zp100_uri,
@@ -187,7 +203,9 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         if place_model is None:
             return
 
-        e13_pwro_wp6 = mkuri()
+        e13_pwro_wp6 = self.assertion_uri(
+            "WP6", self.model.attack_event_uri, place_model.place_uri
+        )
 
         yield from ttl(
             e13_pwro_wp6,
@@ -204,13 +222,22 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
 
         population_uri = mkuri("Population label", population)
 
-        e13_pwro_wp6 = mkuri()
+        e13_pwro_wp6 = self.assertion_uri(
+            "WP6", self.model.attack_event_uri, population_uri
+        )
 
         yield from ttl(
             e13_pwro_wp6,
             (RDF.type, star.E13_pwro_WP6),
             (crm.P140_assigned_attribute_to, self.model.attack_event_uri),
-            (crm.P141_assigned, ttl(population_uri, (RDF.type, aaao.ZE37_Population))),
+            (
+                crm.P141_assigned,
+                ttl(
+                    population_uri,
+                    (RDF.type, aaao.ZE37_Population),
+                    (RDFS.label, population),
+                ),
+            ),
         )
 
         yield from self.authority_passage_triples(e13_pwro_wp6)
@@ -234,12 +261,16 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
             crm.E12_Production, created_place_model.place_uri
         )
 
-        e13_crm_p9_uri = mkuri()
-        e13_crm_p108_uri = mkuri()
+        e13_crm_p9_uri = self.assertion_uri(
+            "P9", self.model.event_uri, place_production_event_uri
+        )
+        e13_crm_p108_uri = self.assertion_uri(
+            "P108", place_production_event_uri, created_place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p9_uri,
-            (RDF.type, star.E13_crm_p9),
+            (RDF.type, star.E13_crm_P9),
             (crm.P140_assigned_attribute_to, self.model.event_uri),
             (
                 crm.P141_assigned,
@@ -261,7 +292,7 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
         yield from self.authority_passage_triples(e13_crm_p108_uri)
 
     def event_destroyed_place_assertion_triples(self) -> Iterator[_Triple]:
-        if (destroyed_place := self.model.created_place) is None:
+        if (destroyed_place := self.model.destroyed_place) is None:
             return
 
         destroyed_place_model: Place | None = self.lookup(
@@ -279,12 +310,16 @@ class GeopoliticalEventRDFConverter(_ModelRDFConverter[GeopoliticalEvent]):
             pwro.WE8_Intentional_Destruction, destroyed_place_model.place_uri
         )
 
-        e13_crm_p9_uri = mkuri()
-        e13_crm_p13_uri = mkuri()
+        e13_crm_p9_uri = self.assertion_uri(
+            "P9", self.model.event_uri, place_destruction_event_uri
+        )
+        e13_crm_p13_uri = self.assertion_uri(
+            "P13", place_destruction_event_uri, destroyed_place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p9_uri,
-            (RDF.type, star.E13_crm_p9),
+            (RDF.type, star.E13_crm_P9),
             (crm.P140_assigned_attribute_to, self.model.event_uri),
             (
                 crm.P141_assigned,

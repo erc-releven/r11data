@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from lodkit.types import Triple
 from r11data.utils.paths import ontologies_path
+from r11data.utils.text import nfc
 from rdflib import Graph, Namespace, URIRef
 from rdflib.parser import InputSource
 from rdflib.query import Result
@@ -141,18 +142,29 @@ r11 = Namespace("https://r11.eu/rdf/resource/")
 
 
 class URIConstructorFactory:
+    """URI constructor implementing the RELEVEN URI minting policy.
+    Hash values are stringified, NFC-normalised, stripped and lowercased, then
+    joined with " / ". None values are optional components without a value
+    (e.g. an assertion without a source) and are left out of the hash.
+    """
+
     def __init__(
         self,
         namespace: str,
     ) -> None:
         self.namespace = Namespace(namespace)
 
-    def __call__(self, *hash_values: str) -> URIRef:
+    def __call__(self, *hash_values: str | None) -> URIRef:
         if not hash_values:
             segment = str(uuid4())
             return self.namespace[segment]
 
-        _hash_values: Iterable[str] = map(lambda x: x.strip().lower(), hash_values)
+        _hash_values: list[str] = [
+            nfc(x).strip().lower() for x in hash_values if x is not None
+        ]
+        if not _hash_values:
+            raise ValueError("Cannot mint a URI from None values only.")
+
         hash_value: bytes = " / ".join(_hash_values).encode("utf8")
 
         digest = sha256(hash_value).hexdigest()
@@ -163,10 +175,15 @@ class URIConstructorFactory:
 
 mkuri = URIConstructorFactory(r11)
 
-tara_uri = mkuri("0000-0001-6930-3470")
-lewis_uri = mkuri("0009-0007-3535-6823")
-aleks_uri = mkuri("0009-0007-1432-0127")
-marton_uri = mkuri("0000-0003-3547-0750")
+r11_agent = URIRef("https://r11.eu/")
+orcid_agent = URIRef("https://orcid.org/")
+viaf_agent = URIRef("https://viaf.org/")
+
+tara_uri = mkuri("316505144", viaf_agent)
+lewis_uri = mkuri("0009-0007-3535-6823", orcid_agent)
+aleks_uri = mkuri("0009-0007-1432-0127", orcid_agent)
+marton_uri = mkuri("0009-0003-2128-2158", orcid_agent)
+kati_uri = mkuri("5763168740919379530008", viaf_agent)
 
 
 class RelevenGraph(Graph): ...

@@ -37,7 +37,9 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         if contained_publication is None:
             return
 
-        e13_crm_128_uri = mkuri()
+        e13_crm_128_uri = self.assertion_uri(
+            "P128", self.model.manuscript_uri, contained_publication.text_expression_uri
+        )
 
         yield from ttl(
             e13_crm_128_uri,
@@ -49,7 +51,9 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         yield from self.authority_passage_triples(e13_crm_128_uri)
 
     def manuscript_production_triples(self) -> Iterable[_Triple]:
-        e13_crm_p108_uri = mkuri()
+        e13_crm_p108_uri = self.assertion_uri(
+            "P108", self.model.manuscript_production_uri, self.model.manuscript_uri
+        )
 
         yield from ttl(
             e13_crm_p108_uri,
@@ -66,8 +70,10 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         yield from self.authority_passage_triples(e13_crm_p108_uri)
 
     def manuscript_timeframe_assertion(self) -> Iterable[_Triple]:
-        e13_crm_p4_uri = mkuri()
-        e52_uri = mkuri()
+        e52_uri = mkuri(crm["E52_Time-Span"], self.model.dating)
+        e13_crm_p4_uri = self.assertion_uri(
+            "P4", self.model.manuscript_production_uri, e52_uri
+        )
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -100,7 +106,9 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         if place_model is None:
             return
 
-        e13_crm_p7_uri = mkuri()
+        e13_crm_p7_uri = self.assertion_uri(
+            "P7", self.model.manuscript_production_uri, place_model.place_uri
+        )
 
         yield from ttl(
             e13_crm_p7_uri,
@@ -119,7 +127,9 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         if person_model is None:
             return
 
-        e13_crm_p14_uri = mkuri()
+        e13_crm_p14_uri = self.assertion_uri(
+            "P14", self.model.manuscript_production_uri, person_model.person_uri
+        )
 
         yield from ttl(
             e13_crm_p14_uri,
@@ -137,7 +147,9 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
         if (person_model := self.get_person_data(commissioner, strict=False)) is None:
             return
 
-        e13_crm_p11_uri = mkuri()
+        e13_crm_p11_uri = self.assertion_uri(
+            "P11", self.model.manuscript_production_uri, person_model.person_uri
+        )
 
         yield from ttl(
             e13_crm_p11_uri,
@@ -145,6 +157,8 @@ class ManuscriptRDFConverter(_ModelRDFConverter[Manuscript]):
             (crm.P140_assigned_attribute_to, self.model.manuscript_production_uri),
             (crm.P141_assigned, person_model.person_uri),
         )
+
+        yield from self.authority_passage_triples(e13_crm_p11_uri)
 
     def __iter__(self) -> Iterator[_Triple]:
         return itertools.chain(

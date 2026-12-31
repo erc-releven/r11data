@@ -9,9 +9,16 @@ import pandas as pd
 import structlog
 from lodkit.types import Triple as _Triple
 from pydantic import BaseModel
-from r11data.tabular.models import AuthorGroup, Person, _AuthoritySourceBase
+from r11data.tabular.models import Person
 from r11data.tabular.utils.df_utils import Sheets
-from r11data.tabular.utils.rdf_utils import RelevenGraph, crm
+from r11data.tabular.utils.lookups import author_group_titles
+from r11data.tabular.utils.rdf_utils import (
+    RelevenGraph,
+    crm,
+    mkuri,
+    r11_agent,
+    r11spec,
+)
 from rdflib import Graph, URIRef
 
 logger = structlog.get_logger()
@@ -23,18 +30,75 @@ class _ModelRDFConverter[_TModel: BaseModel](Iterable[_Triple]):
         self.sheets = sheets
 
     @cached_property
-    def publication_label(self) -> str:
-        publication = self.model.source_text_publication  # type: ignore
+    def publication_label(self) -> str | None:
+        """The edition cited in the row's 'Source text/publication' field.
 
-        publications_df: pd.DataFrame = self.sheets.text_publications
-        mask = publications_df["Text identifier"] == publication
+        The field normally holds a text identifier. If it isn't one, rows of the
+        'Text publications' sheet fall back on their own edition; elsewhere, the
+        value itself identifies the publication.
+        """
+        publication = getattr(self.model, "source_text_publication", None)
+        own_edition = getattr(self.model, "edition", None)
+        return self.edition_of(publication) or own_edition or publication
 
-        try:
-            publication_label = publications_df.loc[mask, "Edition"].iloc[0]
-        except IndexError:
-            publication_label = "Undefined"
+    def edition_of(self, text_identifier: str | None) -> str | None:
+        """Look up the edition of a text in the editions sheet."""
+        df = self.sheets.editions
+        editions = df.loc[df["Text identifier"] == text_identifier, "Edition"]
+        return None if editions.empty else editions.iloc[0]
 
-        return publication_label
+    @cached_property
+    def publication_uri(self) -> URIRef | None:
+        if self.publication_label is None:
+            return None
+        return self.publication_uri_for(self.publication_label)
+
+    @staticmethod
+    def publication_uri_for(edition: str) -> URIRef:
+        return mkuri(r11spec.Publication, edition, r11_agent)
+
+    @cached_property
+    def passage_uri(self) -> URIRef | None:
+        """Passage / Linguistic Object URI; this is the source of a row's assertions."""
+        if self.publication_uri is None:
+            return None
+        return mkuri(
+            self.publication_uri,
+            self.model.source_text_reference,  # type: ignore
+            self.model.source_text_excerpt,  # type: ignore
+        )
+
+    @cached_property
+    def authority_uri(self) -> URIRef | None:
+        """The person or author group responsible for a row's assertions."""
+        return self.agent_uri(
+            person_id=getattr(self.model, "authority", None),
+            group_id=getattr(self.model, "authority_group", None),
+        )
+
+    def agent_uri(self, person_id: str | None, group_id: str | None) -> URIRef | None:
+        """Look up the URI of a person or, failing that, of an author group."""
+        if person_id:
+            person = self.get_person_data(person_id=person_id, strict=False)
+            return person.person_uri if person else None
+        if group_id:
+            return self.author_group_uri(group_id)
+        return None
+
+    def author_group_uri(self, group_identifier: str) -> URIRef | None:
+        title = author_group_titles(self.sheets).get(group_identifier)
+        if title is None:
+            logger.warn(f"Lookup for author group '{group_identifier}' failed.")
+            return None
+        return mkuri(r11spec.Author_Group, title, r11_agent)
+
+    def assertion_uri(self, key: str, subject: URIRef, obj: URIRef) -> URIRef:
+        """Mint the URI of an assertion that has the row's authority and source.
+
+        `key` is the short property key used in the PBW import, e.g. "P1" or "SP13".
+        Use this together with `authority_passage_triples`.
+        """
+        return mkuri(key, subject, obj, self.authority_uri, self.passage_uri)
 
     @overload
     def lookup[_TLookupModel: BaseModel](
@@ -106,43 +170,14 @@ class _ModelRDFConverter[_TModel: BaseModel](Iterable[_Triple]):
         return Person(**row.to_dict())
 
     def _p14_triples(self, e13_uri: URIRef) -> Iterator[_Triple]:
-        """Look up an authority and assert P14 about an E13."""
-        authority_uri = self._get_authority_uri()
-
-        if authority_uri is None:
-            return
-        yield (e13_uri, crm.P14_carried_out_by, authority_uri)
-
-    def _get_authority_uri(self) -> URIRef | None:
-        authority_id = getattr(self.model, "authority", None)
-        authority_group_id = getattr(self.model, "authority_group", None)
-
-        if authority_id:
-            authority_model = self.get_person_data(
-                person_id=authority_id,
-                strict=False,
-            )
-            return authority_model.person_uri if authority_model else None
-
-        if authority_group_id:
-            authority_group_model = self.lookup(
-                sheet=self.sheets.author_groups,
-                model=AuthorGroup,
-                column="Group identifier",
-                key=authority_group_id,
-                strict=False,
-            )
-            return authority_group_model.group_uri if authority_group_model else None
-        return None
+        """Assert P14 about an E13 and the row's authority."""
+        if self.authority_uri is not None:
+            yield (e13_uri, crm.P14_carried_out_by, self.authority_uri)
 
     def _p67_triples(self, e13_uri: URIRef) -> Iterator[_Triple]:
-        """Construct a passage URI and assert P67 about a passage and an E13."""
-
-        assert isinstance(self.model, _AuthoritySourceBase)
-        if (passage_uri := self.model.passage_uri) is None:
-            return
-
-        yield (passage_uri, crm.P67_refers_to, e13_uri)
+        """Assert P67 about the row's passage and an E13."""
+        if self.passage_uri is not None:
+            yield (self.passage_uri, crm.P67_refers_to, e13_uri)
 
     def authority_passage_triples(self, e13_uri: URIRef) -> Iterator[_Triple]:
         """Triple generator for yielding authority and passage triples."""

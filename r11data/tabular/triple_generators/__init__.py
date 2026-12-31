@@ -16,6 +16,9 @@ from r11data.tabular.triple_generators.correspondence_triple_generator import (
 from r11data.tabular.triple_generators.deaths_triple_generator import (
     DeathsTripleGenerator as DeathsTripleGenerator,
 )
+from r11data.tabular.triple_generators.editions_triple_generator import (
+    EditionsRDFConverter as EditionsRDFConverter,
+)
 from r11data.tabular.triple_generators.geopolitical_event_triple_generator import (
     GeopoliticalEventRDFConverter as GeopoliticalEventRDFConverter,
 )

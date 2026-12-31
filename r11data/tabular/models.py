@@ -15,7 +15,7 @@ from pydantic import (
     model_validator,
 )
 from pydantic_extra_types.coordinate import Coordinate
-from r11data.tabular.utils.rdf_utils import aaao, crm, lrm, mkuri, pwro, r11spec
+from r11data.tabular.utils.rdf_utils import aaao, crm, mkuri, pwro, r11spec
 from rdflib import URIRef
 
 
@@ -62,33 +62,6 @@ class _AuthoritySourceBase(BaseModel):
         if self.source_text_excerpt is not None and self.source_text_reference is None:
             raise ValueError("Text Excerpt without Text Reference not allowed.")
         return self
-
-    @computed_field
-    @property
-    def publication_uri(self) -> URIRef | None:
-        if (publication := self.source_text_publication) is None:
-            return None
-
-        return mkuri(r11spec.Publication, publication, "https://r11.eu/")
-
-    @computed_field
-    @property
-    def passage_uri(self) -> URIRef | None:
-        """Passage / Linguistic Object URI."""
-        publication_uri = self.publication_uri
-        reference = self.source_text_reference
-        excerpt = self.source_text_excerpt
-
-        if publication_uri is None:
-            return
-
-        hash_values = [
-            value
-            for value in (publication_uri, reference, excerpt)
-            if value is not None
-        ]
-
-        return mkuri(*hash_values)
 
 
 class Person(_AuthoritySourceBase):
@@ -204,11 +177,6 @@ class AuthorGroup(BaseModel):
 
         return self
 
-    @computed_field
-    @property
-    def group_uri(self) -> URIRef:
-        return mkuri(self.group_identifier, "https://r11.eu/")
-
 
 class ActorGroup(_AuthoritySourceBase):
     """ActorGroup model corresponding to the main 'Actor Group' sheet."""
@@ -223,52 +191,36 @@ class ActorGroup(_AuthoritySourceBase):
         return mkuri(self.group_identifier, "https://r11.eu/")
 
 
-class TextPublication(_AuthoritySourceBase):
-    """TextPublication model corresponding to the main 'Text publications' sheet."""
+class _TextPublicationBase(_AuthoritySourceBase):
+    """Fields shared by the two models for the 'Text publications' sheet."""
 
     @computed_field
     @property
     def text_expression_uri(self) -> URIRef:
         return mkuri(r11spec.Text_Expression, self.text_identifier, "https://r11.eu/")
 
-    @computed_field
-    @property
-    def text_expression_creation_uri(self) -> URIRef:
-        return mkuri(lrm.F28_Expression_Creation, self.text_expression_uri)
-
-    @computed_field
-    @property
-    def text_expression_appellation_uri(self) -> URIRef:
-        return mkuri(crm.E33_E41_Linguistic_Appellation, self.text_expression_uri)
-
-    @computed_field
-    @property
-    def text_publication_uri(self) -> URIRef:
-        publication_uri = self.publication_uri
-        assert publication_uri is not None
-
-        return publication_uri
-
-    @computed_field
-    @property
-    def text_publication_creation_uri(self) -> URIRef:
-        return mkuri(lrm.F28_Expression_Creation, self.text_publication_uri)
-
     text_identifier: str = Field(validation_alias="Text identifier")
+    edition: str = Field(validation_alias="Edition")
+
+    based_on: str | None = Field(
+        default=None, exclude=True
+    )  # overwrite; based_on not in TP sheet
+
+
+class TextPublication(_TextPublicationBase):
+    """The text expression described in a row of the 'Text publications' sheet."""
 
     text_name: str | None = Field(validation_alias="Text name")
     creation_date: str | None = Field(validation_alias="Creation date")
     author: str | None = Field(validation_alias="Author")
     author_group: str | None = Field(validation_alias="Author group")
 
-    edition: str = Field(validation_alias="Edition")
+
+class Edition(_TextPublicationBase):
+    """The publication described in a row of the 'Text publications' sheet."""
 
     editor: str | None = Field(validation_alias="Editor")
     editor_group: str | None = Field(validation_alias="Editor group")
-
-    based_on: str | None = Field(
-        default=None, exclude=True
-    )  # overwrite; based_on not in TP sheet
 
 
 class Manuscript(_AuthoritySourceBase):
@@ -351,7 +303,7 @@ class GeopoliticalEvent(_AuthoritySourceBase):
     @computed_field
     @property
     def event_type_uri(self) -> URIRef:
-        return mkuri("Event type", self.event_type)
+        return mkuri(r11spec.Geopolitical_Event_Type, self.event_type)
 
     @computed_field
     @property
@@ -419,7 +371,7 @@ class Correspondence(_AuthoritySourceBase):
     @computed_field
     @property
     def text_uri(self) -> URIRef:
-        return mkuri(r11spec.Text_Expression, self.letter_sent, "https://r11.eu/")
+        return mkuri(r11spec.Text_Expression, self.text_therein, "https://r11.eu/")
 
     letter_sent: str = Field(validation_alias="Letter sent")
     text_therein: str = Field(validation_alias="Text therein")
@@ -449,19 +401,12 @@ class Boulloteria(_AuthoritySourceBase):
     @computed_field
     @property
     def boulloterion_uri(self) -> URIRef:
-        return mkuri(self.boulloterion_title, "https://r11.eu/")
+        return mkuri(r11spec.Boulloterion, self.boulloterion_title, "https://r11.eu/")
 
     @computed_field
     @property
     def boulloterion_production_uri(self) -> URIRef:
         return mkuri(crm.E12_Production, self.boulloterion_uri)
-
-    @computed_field
-    @property
-    def identifier_uri(self) -> URIRef:
-        """E42_Identifier URI."""
-        # todo: check if r11.eu is really the agent here
-        return mkuri(crm.E42_Identifier, self.boulloterion_title, "https://r11.eu/")
 
     boulloterion_title: str = Field(validation_alias="Boulloterion title")
     dating: str = Field(validation_alias="Dating")
@@ -493,12 +438,12 @@ class LeadSeals(BaseModel):
     @computed_field
     @property
     def seal_uri(self) -> URIRef:
-        return mkuri(self.seal_id, "https://r11.eu/")
+        return mkuri(r11spec.Lead_Seal, self.seal_id, "https://r11.eu/")
 
     @computed_field
     @property
     def seal_collection_uri(self) -> URIRef:
-        return mkuri(self.seal_collection, "https://r11.eu/")
+        return mkuri(crm.E78_Curated_Holding, self.seal_collection, "https://r11.eu/")
 
 
 class OtherObjects(_AuthoritySourceBase):

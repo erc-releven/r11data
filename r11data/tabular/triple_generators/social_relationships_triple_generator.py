@@ -17,7 +17,7 @@ from r11data.tabular.utils.rdf_utils import (
     star,
     tara_uri,
 )
-from rdflib import RDF, RDFS, URIRef
+from rdflib import RDF, RDFS, Literal, URIRef
 
 
 class SocialRelationshipRDFConverter(_ModelRDFConverter[SocialRelationship]):
@@ -36,52 +36,56 @@ class SocialRelationshipRDFConverter(_ModelRDFConverter[SocialRelationship]):
         return mkuri(r11pros.C3, self.main_person_uri, self.related_person_uri)
 
     def relationship_base_triples(self) -> Iterator[_Triple]:
+        relationship_type_uri = mkuri(r11pros.C4, self.model.relationship_type)
+        category_uri = mkuri(r11spec.Relationship_Category, "Kinship")
+
         yield (self.social_relationship_uri, RDF.type, r11pros.C3)
 
         yield from ttl(
-            e13_sdhss_p17_uri := mkuri(),
+            e13_sdhss_p17_uri := self.assertion_uri(
+                "SP17", self.social_relationship_uri, self.main_person_uri
+            ),
             (RDF.type, star.E13_sdhss_P17),
             (crm.P140_assigned_attribute_to, self.social_relationship_uri),
             (crm.P141_assigned, self.main_person_uri),
         )
 
         yield from ttl(
-            e13_sdhss_p18_uri := mkuri(),
+            e13_sdhss_p18_uri := self.assertion_uri(
+                "SP18", self.social_relationship_uri, self.related_person_uri
+            ),
             (RDF.type, star.E13_sdhss_P18),
             (crm.P140_assigned_attribute_to, self.social_relationship_uri),
             (crm.P141_assigned, self.related_person_uri),
         )
 
         yield from ttl(
-            e13_sdhss_p16_uri := mkuri(),
+            e13_sdhss_p16_uri := self.assertion_uri(
+                "SP16", self.social_relationship_uri, relationship_type_uri
+            ),
             (RDF.type, star.E13_sdhss_P16),
             (crm.P140_assigned_attribute_to, self.social_relationship_uri),
             (
                 crm.P141_assigned,
                 ttl(
-                    mkuri(r11pros.C4, self.model.relationship_type),
+                    relationship_type_uri,
                     (RDF.type, r11pros.C4),
-                    (RDFS.label, self.model.relationship_type),
+                    (RDFS.label, Literal(self.model.relationship_type, lang="en")),
                 ),
             ),
         )
 
         yield from ttl(
-            mkuri(),
+            mkuri(
+                crm.E17_Type_Assignment, relationship_type_uri, category_uri, tara_uri
+            ),
             (RDF.type, crm.E17_Type_Assignment),
             (crm.P14_carried_out_by, tara_uri),
-            (
-                crm.P41_classified,
-                ttl(
-                    mkuri(self.model.relationship_type),
-                    (RDF.type, crm.E55_Type),
-                    (RDFS.label, self.model.relationship_type),
-                ),
-            ),
+            (crm.P41_classified, relationship_type_uri),
             (
                 crm.P42_assigned,
                 ttl(
-                    mkuri(r11spec.Relationship_Category, "Kinship"),
+                    category_uri,
                     (RDF.type, r11spec.Relationship_Category),
                     (RDFS.label, "Kinship"),
                 ),
@@ -95,7 +99,10 @@ class SocialRelationshipRDFConverter(_ModelRDFConverter[SocialRelationship]):
         if not (self.model.start_date or self.model.end_date):
             return
 
-        e13_crm_p4_uri, e52_uri = mkuri(), mkuri()
+        e52_uri = mkuri(
+            crm["E52_Time-Span"], self.model.start_date, self.model.end_date
+        )
+        e13_crm_p4_uri = self.assertion_uri("P4", self.social_relationship_uri, e52_uri)
 
         yield from ttl(
             e13_crm_p4_uri,
@@ -109,6 +116,8 @@ class SocialRelationshipRDFConverter(_ModelRDFConverter[SocialRelationship]):
 
         if (end_date := self.model.end_date) is not None:
             yield from generate_date_triples(e52_uri, end_date)
+
+        yield from self.authority_passage_triples(e13_crm_p4_uri)
 
     def __iter__(self) -> Iterator[_Triple]:
         return itertools.chain(

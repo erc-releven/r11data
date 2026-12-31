@@ -1,13 +1,23 @@
 """Pydantic-based Coordinate resolvers for Pleiades, GeoNames and Wikidata services."""
 
-import logging
+import json
+from decimal import Decimal
+from functools import cached_property
 
 import httpx
+import stamina
 from pydantic import AnyUrl, BaseModel, ConfigDict, TypeAdapter, computed_field
 from pydantic_extra_types.coordinate import Coordinate
 from sparqlx import SPARQLWrapper
 
-logger = logging.getLogger(__name__)
+_HEADERS = {"User-Agent": "r11data (https://github.com/erc-releven/r11data)"}
+
+
+@stamina.retry(on=httpx.HTTPError, attempts=4)
+def _get_json(url: str) -> dict:
+    response = httpx.get(url, headers=_HEADERS, follow_redirects=True, timeout=30)
+    response.raise_for_status()
+    return response.json()
 
 
 class _RemoteServiceCoordinates(BaseModel):
@@ -22,38 +32,37 @@ class _RemoteServiceCoordinates(BaseModel):
 
 
 class PleiadesCoordinates(_RemoteServiceCoordinates):
+    @cached_property
+    def _record(self) -> dict:
+        return _get_json(f"https://pleiades.stoa.org/places/{self.id}/json")
+
     @computed_field
     @property
     def coordinates(self) -> Coordinate | list[Coordinate] | None:
-        try:
-            response_json = httpx.get(
-                f"https://pleiades.stoa.org/places/{self.id}/json"
-            ).json()
-        except Exception:
-            print(f"Unable to resolve URI '{self.url}'.")
-            return
-
-        if not (features := response_json.get("features")):
+        """The first listed location, which can be a point, a line or an area."""
+        if not (features := self._record.get("features")):
             return None
         if not (geometry := features[0].get("geometry")):
             return None
         if not (coordinates := geometry.get("coordinates")):
             return None
 
-        def _get_coordinates(
-            coordinates,
-        ):
-            match coordinates:
-                case (float(longitude), float(latitude)):
-                    return Coordinate(latitude=latitude, longitude=longitude)  # pyright: ignore
-                case ([float(), float()], *_):
-                    return [_get_coordinates(coordinate) for coordinate in coordinates]
-                case ([[float(), float()], *_], *_):
-                    return [_get_coordinates(coordinate) for coordinate in coordinates]
-                case _:
-                    logger.warning("Undefined case in PleiadesCoordinates fetcher.")
+        def _get_coordinates(coordinates):
+            if isinstance(coordinates[0], int | float):
+                longitude, latitude = coordinates[:2]
+                return Coordinate(latitude=latitude, longitude=longitude)  # pyright: ignore
+            return [_get_coordinates(coordinate) for coordinate in coordinates]
 
-        return _get_coordinates(coordinates=coordinates)
+        return _get_coordinates(coordinates)
+
+    @computed_field
+    @property
+    def representative_point(self) -> Coordinate | None:
+        """The point Pleiades gives for the place as a whole"""
+        if not (point := self._record.get("reprPoint")):
+            return None
+        longitude, latitude = point
+        return Coordinate(latitude=latitude, longitude=longitude)  # pyright: ignore
 
 
 class GeoNamesCoordinates(_RemoteServiceCoordinates):
@@ -90,28 +99,28 @@ class WikidataCoordinates(_RemoteServiceCoordinates):
     @computed_field
     @property
     def coordinates(self) -> Coordinate | None:
-        query = f"""
-        prefix wd: <http://www.wikidata.org/entity/>
-        prefix wdt: <http://www.wikidata.org/prop/direct/>
-        prefix geof: <http://www.opengis.net/def/function/geosparql/>
-
-        select ?latitude ?longitude
-        where {{
-          wd:{self.id} wdt:P625 ?point .
-
-          bind(geof:latitude(?point) as ?latitude) .
-          bind(geof:longitude(?point) as ?longitude) .
-        }}
-        """
-        sparql_wrapper = SPARQLWrapper("https://qlever.dev/api//wikidata")
-        result = sparql_wrapper.query(query, convert=True)
-
-        if result and (coordinates := result[0]):
-            return Coordinate(**coordinates)
-        return None
+        record = _get_json(
+            f"https://www.wikidata.org/wiki/Special:EntityData/{self.id}.json"
+        )
+        claims = record["entities"][self.id]["claims"]
+        if not (coordinate_claims := claims.get("P625")):
+            return None
+        value = coordinate_claims[0]["mainsnak"]["datavalue"]["value"]
+        return Coordinate(latitude=value["latitude"], longitude=value["longitude"])  # pyright: ignore
 
 
-def serialize_coordinates(coordinate) -> str:
-    """JSON-serialize a coordinate object."""
-    ta = TypeAdapter(Coordinate)
-    return ta.dump_json(coordinate)
+def serialize_coordinates(coordinate: Coordinate) -> str:
+    ta = TypeAdapter(dict[str, Coordinate])
+    return ta.dump_json({"coordinates": coordinate}).decode()
+
+
+def _wkt_number(value: float | str) -> str:
+    """Remove extraneous zeroes from coordinate numbers"""
+    number = format(Decimal(repr(float(value))), "f").removesuffix(".0")
+    return "0" if number == "-0" else number
+
+
+def point_wkt(coordinates_json: str) -> str:
+    """Return the WKT of a JSON-serialized point, for use in a URI hash"""
+    data = json.loads(coordinates_json)["coordinates"]
+    return f"POINT({_wkt_number(data['longitude'])} {_wkt_number(data['latitude'])})"
